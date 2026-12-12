@@ -21,12 +21,22 @@ Setiap template bisa diunduh dengan latar solid atau transparan.
 
 ## Menjalankan secara lokal
 
-> Belum tersedia. Proyek Next.js disiapkan di Milestone 2, dan bagian ini akan dilengkapi setelahnya.
+Butuh Node.js 20.9 atau lebih baru.
+
+```bash
+npm install      # pasang dependensi (sekali saja setelah clone)
+npm run dev      # jalankan dev server di http://localhost:3000
+```
+
+Perintah lain: `npm run build` (build produksi), `npm start` (jalankan hasil build), `npm run lint` (cek kode dengan ESLint).
 
 ## Struktur repo
 
 ```
+app/               halaman dan layout Next.js (App Router)
+public/            file statis yang di-serve apa adanya
 CLAUDE.md          instruksi untuk Claude Code (aturan main, batas kerja, milestone)
+AGENTS.md          catatan bawaan Next.js untuk AI agent (dibuat otomatis oleh next dev)
 MILESTONES.md      status progres dan catatan perubahan desain
 README.md          file ini
 docs/

@@ -3,7 +3,7 @@
 Status progres proyek. Diperbarui oleh Claude Code di akhir tiap milestone.
 Detail tiap milestone ada di `CLAUDE.md` bagian 10 dan `docs/rencana.md`.
 
-**Milestone sekarang: 1 — Desain**
+**Milestone sekarang: 2 — Fondasi**
 
 Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · **(saya)** saya tulis sendiri
 
@@ -13,9 +13,9 @@ Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · 
 
 - [x] Desain dibuat dengan Claude Design (`design-handoff/`)
 - [x] Dokumen proyek dirapikan: `CLAUDE.md`, `README.md`, `docs/rencana.md`, `MILESTONES.md` **(Claude)**
-- [ ] Baca desain, ringkas pemahaman, ajukan pertanyaan **(Claude)**
-- [ ] Menilai desain dan meminta perubahan **(saya)**
-- [ ] Desain disetujui untuk lanjut ke Milestone 2 **(saya)**
+- [x] Baca desain **(Claude)**. Ringkasan dan pertanyaan dibawa ke Milestone 2 atas keputusan saya.
+- [x] Menilai desain dan meminta perubahan **(saya)**
+- [x] Desain disetujui untuk lanjut ke Milestone 2 **(saya)**
 
 ## 2. Fondasi
 

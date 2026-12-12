@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error, site unreachable</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#0A0B0D;color:#ECEDEE;font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+.fd{font-family:'Bricolage Grotesque','Geist',ui-sans-serif,system-ui,sans-serif}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:1px solid transparent;border-radius:8px;font:600 14px/1 'Geist',ui-sans-serif,system-ui,sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer}
+.btn:focus-visible{outline:2px solid #FF5A1F;outline-offset:2px}
+.btn-primary{background:#FF5A1F;color:#0A0B0D}
+.btn-primary:hover{background:#FF7A45}
+.btn-secondary{background:#1E2127;border-color:#2E333B;color:#ECEDEE;padding:0 16px}
+.btn-secondary:hover{background:#2E333B}
+.chip{display:inline-flex;align-items:center;gap:8px;height:32px;max-width:100%;padding:0 14px;border:1px solid #1E2127;border-radius:999px;font-size:12px;color:#ECEDEE}
+</style>
+</helmet>
+<div style="min-height:860px;background:#0A0B0D;color:#ECEDEE">
+<header style="display:flex;align-items:center;height:72px;padding:0 32px;border-bottom:1px solid #1E2127">
+<span class="fd" style="font-size:16px;font-weight:600;letter-spacing:-0.01em">Web Mockup Generator</span>
+</header>
+<main>
+<section role="alert" style="display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:600px;margin:0 auto;padding:96px 24px 96px">
+<div style="display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:rgba(255,90,31,0.12);border:1px solid rgba(255,90,31,0.4);color:#FF5A1F">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+</div>
+<h1 class="fd" style="margin-top:24px;font-size:44px;line-height:46px;font-weight:700;letter-spacing:-0.035em;text-wrap:balance">Can't open this site</h1>
+<p style="margin-top:12px;max-width:440px;font-size:18px;line-height:28px;color:#9AA1AB;text-wrap:pretty">Check the link and try again.</p>
+<p class="chip mono" style="margin-top:20px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA1AB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/></svg>
+<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">https://project-name.vercel.app</span>
+</p>
+<div style="margin-top:32px;width:100%;padding:20px 24px;text-align:left;background:#121418;border:1px solid #1E2127;border-radius:16px">
+<h2 class="mono" style="font-size:12px;line-height:16px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#9AA1AB">Things to check</h2>
+<ul style="margin-top:12px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:20px;color:#ECEDEE">
+<li style="display:flex;gap:12px"><span class="mono" style="color:#9AA1AB">01</span>The address has a typo, or the site isn't deployed yet.</li>
+<li style="display:flex;gap:12px"><span class="mono" style="color:#9AA1AB">02</span>The site is down or needs a login to open.</li>
+<li style="display:flex;gap:12px"><span class="mono" style="color:#9AA1AB">03</span>The site's server blocks automated access.</li>
+</ul>
+</div>
+<div style="margin-top:32px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+<button class="btn btn-primary" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Try again</button>
+<button class="btn btn-secondary" type="button">Use another link</button>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

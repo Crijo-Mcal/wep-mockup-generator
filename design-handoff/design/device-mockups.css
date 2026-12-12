@@ -1,0 +1,22 @@
+/* Device mockups, stand-in screen and stage backgrounds. Extracted from the results artboard. */
+.bgsolid{background:#DFE2E5}
+.bgcheck{background-color:#1E2127;background-image:conic-gradient(#2E333B 25%,transparent 0 50%,#2E333B 0 75%,transparent 0);background-size:16px 16px}
+.dv{position:relative}
+.dv-b{aspect-ratio:16/10;background:#22252B;border-radius:1.6%/2.5%;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 28px 56px -20px rgba(0,0,0,.6)}
+.dv-b .bar{position:absolute;left:0;right:0;top:0;height:9%;display:flex;align-items:center;padding:0 2%}
+.dv-b .dots{width:7%;display:flex;justify-content:space-between}
+.dv-b .dots i{width:24%;aspect-ratio:1;border-radius:50%;background:#4A515B}
+.dv-b .bar b{position:absolute;left:50%;top:50%;width:36%;height:54%;transform:translate(-50%,-50%);background:#101216;border-radius:99px}
+.dv-b .shot{left:0;right:0;top:9%;bottom:0}
+.dv-t{aspect-ratio:3/4;background:#0B0B0D;border-radius:6%/4.5%;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 48px -18px rgba(0,0,0,.6)}
+.dv-t .shot{inset:2.7% 3.6%;border-radius:2.6%/2%}
+.dv-p{aspect-ratio:9/19.5;background:#0B0B0D;border-radius:14%/6.5%;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 48px -18px rgba(0,0,0,.6)}
+.dv-p .shot{inset:1.9% 4.4%;border-radius:10%/4.6%}
+.dv-p::after{content:"";position:absolute;top:2.8%;left:50%;width:26%;height:1.7%;transform:translateX(-50%);background:#0B0B0D;border-radius:99px}
+.dv-m{display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 22px 22px rgba(0,0,0,.35))}
+.dv-m .scr{position:relative;width:100%;aspect-ratio:16/9;background:#0B0B0D;border-radius:1.2%/2.1%;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.dv-m .scr .shot{left:1.3%;right:1.3%;top:2.3%;bottom:5.5%;border-radius:.5%}
+.dv-m .neck{width:9%;aspect-ratio:3/2;background:linear-gradient(#363B43,#1A1D21)}
+.dv-m .base{width:26%;aspect-ratio:26/1.8;background:#2A2F36;border-radius:99px 99px 3px 3px}
+.shot{--k:#121418;--g:#9AA1AB;--l:#DFE2E5;--a:#FF5A1F;--w:#FFFFFF;position:absolute;overflow:hidden;background-color:#F2F3F4;background-repeat:no-repeat;background-image:linear-gradient(var(--k),var(--k)),linear-gradient(var(--g),var(--g)),linear-gradient(var(--g),var(--g)),linear-gradient(var(--g),var(--g)),linear-gradient(var(--k),var(--k)),linear-gradient(var(--k),var(--k)),linear-gradient(var(--g),var(--g)),linear-gradient(var(--g),var(--g)),linear-gradient(var(--a),var(--a)),linear-gradient(#1E2127,#1E2127),linear-gradient(var(--l),var(--l)),linear-gradient(var(--l),var(--l)),linear-gradient(var(--l),var(--l)),linear-gradient(var(--w),var(--w));background-size:8% 3.5%,6% 2%,6% 2%,6% 2%,46% 7%,34% 7%,40% 2.4%,32% 2.4%,12% 6.5%,34% 50%,26% 16%,26% 16%,26% 16%,100% 11%;background-position:5.4348% 3.886%,70.213% 4.592%,80.851% 4.592%,91.489% 4.592%,9.259% 25.806%,7.576% 36.559%,8.333% 48.156%,7.353% 53.279%,5.682% 66.31%,92.424% 40%,6.757% 95.238%,50% 95.238%,93.243% 95.238%,0% 0%}
+.shot.p{background-image:linear-gradient(var(--k),var(--k)),linear-gradient(var(--g),var(--g)),linear-gradient(var(--k),var(--k)),linear-gradient(var(--k),var(--k)),linear-gradient(var(--g),var(--g)),linear-gradient(var(--g),var(--g)),linear-gradient(var(--a),var(--a)),linear-gradient(#1E2127,#1E2127),linear-gradient(var(--l),var(--l)),linear-gradient(var(--l),var(--l)),linear-gradient(var(--w),var(--w));background-size:20% 2.2%,8% 2.2%,70% 4.5%,52% 4.5%,78% 1.6%,60% 1.6%,34% 4.5%,84% 22%,84% 10%,84% 10%,100% 8%;background-position:10% 2.965%,91.304% 2.965%,26.667% 14.66%,16.667% 21.466%,36.364% 28.963%,20% 32.012%,12.121% 38.743%,50% 58.974%,50% 80%,50% 93.333%,0% 0%}

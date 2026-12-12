@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#0A0B0D;color:#ECEDEE;font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+.fd{font-family:'Bricolage Grotesque','Geist',ui-sans-serif,system-ui,sans-serif}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:1px solid transparent;border-radius:8px;font:600 14px/1 'Geist',ui-sans-serif,system-ui,sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer}
+.btn:focus-visible{outline:2px solid #FF5A1F;outline-offset:2px}
+.btn-primary{background:#FF5A1F;color:#0A0B0D}
+.btn-primary:hover{background:#FF7A45}
+.field:focus-within{border-color:#FF5A1F!important;box-shadow:0 0 0 3px rgba(255,90,31,.22)}
+.field input::placeholder{color:#9AA1AB;opacity:1}
+.bgsolid{background:#DFE2E5}
+.dv{position:relative}
+.dv-b{aspect-ratio:16/10;background:#22252B;border-radius:1.6%/2.5%;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 28px 56px -20px rgba(0,0,0,.6)}
+.dv-b .bar{position:absolute;left:0;right:0;top:0;height:9%;display:flex;align-items:center;padding:0 2%}
+.dv-b .dots{width:7%;display:flex;justify-content:space-between}
+.dv-b .dots i{width:24%;aspect-ratio:1;border-radius:50%;background:#4A515B}
+.dv-b .bar b{position:absolute;left:50%;top:50%;width:36%;height:54%;transform:translate(-50%,-50%);background:#101216;border-radius:99px}
+.dv-b .shot{left:0;right:0;top:9%;bottom:0}
+.dv-t{aspect-ratio:3/4;background:#0B0B0D;border-radius:6%/4.5%;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 48px -18px rgba(0,0,0,.6)}
+.dv-t .shot{inset:2.7% 3.6%;border-radius:2.6%/2%}
+.dv-p{aspect-ratio:9/19.5;background:#0B0B0D;border-radius:14%/6.5%;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 48px -18px rgba(0,0,0,.6)}
+.dv-p .shot{inset:1.9% 4.4%;border-radius:10%/4.6%}
+.dv-p::after{content:"";position:absolute;top:2.8%;left:50%;width:26%;height:1.7%;transform:translateX(-50%);background:#0B0B0D;border-radius:99px}
+.dv-m{display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 22px 22px rgba(0,0,0,.35))}
+.dv-m .scr{position:relative;width:100%;aspect-ratio:16/9;background:#0B0B0D;border-radius:1.2%/2.1%;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.dv-m .scr .shot{left:1.3%;right:1.3%;top:2.3%;bottom:5.5%;border-radius:.5%}
+.dv-m .neck{width:9%;aspect-ratio:3/2;background:linear-gradient(#363B43,#1A1D21)}
+.dv-m .base{width:26%;aspect-ratio:26/1.8;background:#2A2F36;border-radius:99px 99px 3px 3px}
+.shot{--k:#121418;--g:#9AA1AB;--l:#DFE2E5;--a:#FF5A1F;--w:#FFFFFF;position:absolute;overflow:hidden;background-color:#F2F3F4;background-repeat:no-repeat;background-image:linear-gradient(var(--k),var(--k)),linear-gradient(var(--g),var(--g)),linear-gradient(var(--g),var(--g)),linear-gradient(var(--g),var(--g)),linear-gradient(var(--k),var(--k)),linear-gradient(var(--k),var(--k)),linear-gradient(var(--g),var(--g)),linear-gradient(var(--g),var(--g)),linear-gradient(var(--a),var(--a)),linear-gradient(#1E2127,#1E2127),linear-gradient(var(--l),var(--l)),linear-gradient(var(--l),var(--l)),linear-gradient(var(--l),var(--l)),linear-gradient(var(--w),var(--w));background-size:8% 3.5%,6% 2%,6% 2%,6% 2%,46% 7%,34% 7%,40% 2.4%,32% 2.4%,12% 6.5%,34% 50%,26% 16%,26% 16%,26% 16%,100% 11%;background-position:5.4348% 3.886%,70.213% 4.592%,80.851% 4.592%,91.489% 4.592%,9.259% 25.806%,7.576% 36.559%,8.333% 48.156%,7.353% 53.279%,5.682% 66.31%,92.424% 40%,6.757% 95.238%,50% 95.238%,93.243% 95.238%,0% 0%}
+.shot.p{background-image:linear-gradient(var(--k),var(--k)),linear-gradient(var(--g),var(--g)),linear-gradient(var(--k),var(--k)),linear-gradient(var(--k),var(--k)),linear-gradient(var(--g),var(--g)),linear-gradient(var(--g),var(--g)),linear-gradient(var(--a),var(--a)),linear-gradient(#1E2127,#1E2127),linear-gradient(var(--l),var(--l)),linear-gradient(var(--l),var(--l)),linear-gradient(var(--w),var(--w));background-size:20% 2.2%,8% 2.2%,70% 4.5%,52% 4.5%,78% 1.6%,60% 1.6%,34% 4.5%,84% 22%,84% 10%,84% 10%,100% 8%;background-position:10% 2.965%,91.304% 2.965%,26.667% 14.66%,16.667% 21.466%,36.364% 28.963%,20% 32.012%,12.121% 38.743%,50% 58.974%,50% 80%,50% 93.333%,0% 0%}
+</style>
+</helmet>
+<div style="position:relative;overflow:hidden;min-height:1680px;background:#0A0B0D;color:#ECEDEE">
+<div aria-hidden="true" style="position:absolute;left:0;right:0;top:72px;height:640px;background-image:linear-gradient(#1E2127 1px,transparent 1px),linear-gradient(90deg,#1E2127 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(#000 0%,transparent 100%);mask-image:linear-gradient(#000 0%,transparent 100%);opacity:.7"></div>
+<header style="position:relative;display:flex;align-items:center;height:72px;padding:0 32px;border-bottom:1px solid #1E2127">
+<span class="fd" style="font-size:16px;font-weight:600;letter-spacing:-0.01em">Web Mockup Generator</span>
+</header>
+<main style="position:relative;width:100%;max-width:1184px;margin:0 auto;padding:0 32px 120px">
+<section style="padding-top:112px;display:flex;flex-direction:column;align-items:center;text-align:center">
+<h1 class="fd" style="font-size:72px;line-height:1;font-weight:700;letter-spacing:-0.045em;text-wrap:balance">From link to mockup.</h1>
+<p style="margin-top:28px;max-width:520px;font-size:18px;line-height:28px;color:#9AA1AB;text-wrap:pretty">Paste a deployed project link and download device mockups of it as PNG.</p>
+<form style="margin-top:40px;width:100%;max-width:640px;display:flex;flex-direction:column;gap:12px">
+<label for="url" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Website link</label>
+<div class="field" style="display:flex;align-items:center;gap:12px;height:56px;padding:6px 6px 6px 16px;background:#121418;border:1px solid #2E333B;border-radius:12px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA1AB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L11 4.93"></path><path d="M14 11a5 5 0 0 0-7.07 0L4.81 13.12a5 5 0 0 0 7.07 7.07L13 19.07"></path></svg>
+<input id="url" class="mono" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://your-site.vercel.app" style="flex:1;min-width:0;height:100%;background:transparent;border:0;outline:0;color:#ECEDEE;font-size:14px">
+<button class="btn btn-primary" type="submit">Create mockup<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button>
+</div>
+</form>
+</section>
+<section style="margin:96px auto 0;max-width:960px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:16px">
+<h2 class="mono" style="font-size:12px;line-height:16px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#9AA1AB">Example results</h2>
+<span class="mono" style="font-size:12px;line-height:16px;color:#9AA1AB">Each one downloads as PNG</span>
+</div>
+<div class="bgsolid" style="position:relative;aspect-ratio:2.1/1;border-radius:16px;overflow:hidden">
+<div class="dv dv-b" style="position:absolute;left:18%;top:13%;width:52%">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span><b></b></div>
+<div class="shot"></div>
+</div>
+<div class="dv dv-t" style="position:absolute;left:60%;bottom:9%;width:16%"><div class="shot p"></div></div>
+<div class="dv dv-p" style="position:absolute;left:73%;bottom:9%;width:8.6%"><div class="shot p"></div></div>
+</div>
+<p style="margin-top:16px;display:flex;align-items:baseline;gap:12px"><span class="mono" style="font-size:12px;line-height:16px;color:#9AA1AB">01</span><span style="font-size:14px;line-height:20px;font-weight:500">Desktop + Tablet + Phone</span></p>
+<ul style="margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:32px 24px">
+<li>
+<div class="bgsolid" style="position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden">
+<div class="dv dv-p" style="position:absolute;left:38%;top:8%;width:24%"><div class="shot p"></div></div>
+</div>
+<p style="margin-top:16px;display:flex;align-items:baseline;gap:12px"><span class="mono" style="font-size:12px;line-height:16px;color:#9AA1AB">02</span><span style="font-size:14px;line-height:20px;font-weight:500">Phone</span></p>
+</li>
+<li>
+<div class="bgsolid" style="position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden">
+<div class="dv dv-b" style="position:absolute;left:14%;top:14%;width:72%">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span><b></b></div>
+<div class="shot"></div>
+</div>
+</div>
+<p style="margin-top:16px;display:flex;align-items:baseline;gap:12px"><span class="mono" style="font-size:12px;line-height:16px;color:#9AA1AB">03</span><span style="font-size:14px;line-height:20px;font-weight:500">Desktop</span></p>
+</li>
+<li>
+<div class="bgsolid" style="position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden">
+<div class="dv dv-m" style="position:absolute;left:18%;top:17%;width:64%">
+<div class="scr"><div class="shot"></div></div>
+<div class="neck"></div>
+<div class="base"></div>
+</div>
+</div>
+<p style="margin-top:16px;display:flex;align-items:baseline;gap:12px"><span class="mono" style="font-size:12px;line-height:16px;color:#9AA1AB">04</span><span style="font-size:14px;line-height:20px;font-weight:500">Monitor</span></p>
+</li>
+</ul>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1680}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

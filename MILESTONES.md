@@ -3,7 +3,7 @@
 Status progres proyek. Diperbarui oleh Claude Code di akhir tiap milestone.
 Detail tiap milestone ada di `CLAUDE.md` bagian 10 dan `docs/rencana.md`.
 
-**Milestone sekarang: 2 — Fondasi**
+**Milestone sekarang: 3 — Validasi**
 
 Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · **(saya)** saya tulis sendiri
 
@@ -19,14 +19,17 @@ Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · 
 
 ## 2. Fondasi
 
-- [ ] Setup proyek dengan `create-next-app` (TypeScript, Tailwind, App Router), dev server berjalan **(Claude)**
-- [ ] Token warna sebagai variabel CSS dan tema Tailwind **(Claude)**
-- [ ] Font lewat `next/font`: Bricolage Grotesque, Geist, Geist Mono **(Claude)**
-- [ ] Gaya global, animasi progress bar dan skeleton, `prefers-reduced-motion` **(Claude)**
-- [ ] Delapan ikon sebagai komponen **(Claude)**
-- [ ] Komponen dasar: header, tombol primary, secondary, dan ghost **(Claude)**
-- [ ] Layout Home dengan field link **(Claude)**
-- [ ] Membaca, memahami, menjawab pertanyaan pemeriksaan **(saya)**
+- [x] Setup proyek dengan `create-next-app` (TypeScript, Tailwind, App Router), dev server berjalan **(Claude)**. Next.js 16.5.1, Tailwind 4.3.3, `cacheComponents` aktif (bawaan template).
+- [x] Token warna sebagai variabel CSS dan tema Tailwind **(Claude)**
+- [x] Font lewat `next/font`: Bricolage Grotesque, Geist, Geist Mono **(Claude)**
+- [x] Gaya global, animasi progress bar dan skeleton, `prefers-reduced-motion` **(Claude)**
+- [x] Delapan ikon sebagai komponen **(Claude)**
+- [x] Komponen dasar: header, tombol primary, secondary, dan ghost **(Claude)**
+- [x] Layout Home dengan field link **(Claude)**. Stage "Example results" masih kosong, bingkai perangkat menyusul di Milestone 5–6.
+- [x] Membaca, memahami, menjawab pertanyaan pemeriksaan **(saya)**. `button.tsx` dibedah; `children` di `Button` dibuat eksplisit. Pertanyaan cek yang dilewati, bisa dijawab kapan saja:
+  - a. Apa yang terjadi pada `<p className="text-sm">`, dan kenapa?
+  - b. Apa akibatnya `Header` ada di `layout.tsx` saat menambah `/preview/loading`?
+  - c. Tanpa `'use client'`, di mana komponen dijalankan dan apa yang dikirim ke browser?
 
 ## 3. Validasi
 
@@ -82,3 +85,6 @@ Perubahan tampilan yang saya minta mengalahkan isi `design-handoff/`. Catat di s
 | Temuan | Status |
 |---|---|
 | Langkah loading berbunyi "Capturing desktop and phone screenshots", padahal kita mengambil tiga screenshot (desktop, tablet, HP). | Pakai teks desain dulu. Keputusan di tangan saya. |
+| Focus ring field link: README bilang 4px `accent/20`, artboard 3px `accent` 22%. | Dipakai nilai artboard (`ring-3 ring-accent/22`), sesuai aturan "artboard yang asli". |
+| Tombol "Create mockup" di artboard `type="submit"`, CLAUDE.md minta `type="button"`. | Dipakai `type="button"` dengan `TODO(saya)`. Diganti saat form disambungkan. |
+| Tampilan Home di layar kecil tidak digambar di artboard, hanya "recommended" di README (tombol di bawah field, lebar penuh, tinggi 48; headline 44/46). | Diterapkan sesuai rekomendasi README. Jarak lain di mobile memakai nilai desktop; dicek ulang di Milestone 7. |

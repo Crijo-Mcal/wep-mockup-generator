@@ -1,26 +1,151 @@
 @import "tailwindcss";
 
+/*
+ * Tailwind v4 scans every project file for class names.
+ * The design artboards are reference files, not app code: skip them.
+ */
+@source not "../design-handoff";
+
+/* ------------------------------------------------------------------
+ * 1. Design tokens as plain CSS variables
+ *    Source: design-handoff/tokens/tokens.css (same values).
+ *    Usable anywhere in CSS as var(--canvas), var(--accent), ...
+ * ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* color */
+  --canvas: #0a0b0d;
+  --fg: #ecedee;
+  --accent: #ff5a1f;
+  --accent-hover: #ff7a45;
+  --surface: #121418;
+  --line: #1e2127;
+  --line-strong: #2e333b;
+  --muted: #9aa1ab;
+  --stage: #dfe2e5;
+  --toggle-off: #6b727c;
+
+  /* radius (Tailwind's rounded-lg / -xl / -2xl already match 8 / 12 / 16) */
+  --radius-button: 8px;
+  --radius-input: 12px;
+  --radius-card: 16px;
+  --radius-stage-inner: 10px;
 }
 
+/* ------------------------------------------------------------------
+ * 2. Tailwind theme: colors and fonts
+ *    Source: design-handoff/tokens/tailwind.theme.js (theme.extend).
+ *    "inline" makes utilities use the variable directly, e.g.
+ *    bg-accent -> background-color: var(--accent).
+ *    The default Tailwind colors stay available, like `extend` in v3.
+ * ------------------------------------------------------------------ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-fg: var(--fg);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-muted: var(--muted);
+  --color-stage: var(--stage);
+
+  /* --font-bricolage, --font-geist and --font-geist-mono come from next/font in app/layout.tsx */
+  --font-display: var(--font-bricolage), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ------------------------------------------------------------------
+ * 3. Tailwind theme: type scale
+ *    The design scale REPLACES Tailwind's default one,
+ *    so text-sm, text-7xl and friends do not exist.
+ *    Format: --text-{name} is the size, --text-{name}--line-height its line height.
+ * ------------------------------------------------------------------ */
+@theme {
+  --text-*: initial;
+
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-base: 14px;
+  --text-base--line-height: 20px;
+  --text-md: 16px;
+  --text-md--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 22px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 28px;
+  --text-2xl--line-height: 34px;
+  --text-3xl: 36px;
+  --text-3xl--line-height: 40px;
+  --text-4xl: 44px;
+  --text-4xl--line-height: 46px;
+  --text-5xl: 56px;
+  --text-5xl--line-height: 56px;
+  --text-6xl: 72px;
+  --text-6xl--line-height: 72px;
+}
+
+/* ------------------------------------------------------------------
+ * 4. Motion (design README section 9, values from artboard 04-loading)
+ *    --animate-{name} creates the class animate-{name}.
+ *    Keyframes inside @theme are only output when the class is used.
+ * ------------------------------------------------------------------ */
+@theme {
+  /* Progress bar: a 35% wide accent segment sliding left to right */
+  --animate-progress: progress-slide 1.4s ease-in-out infinite;
+  /* Skeleton blocks: a gradient sliding across */
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes progress-slide {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(300%);
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* A shimmering skeleton block: use as className="skeleton" */
+@utility skeleton {
+  background-image: linear-gradient(90deg, #181b20 0%, #232830 50%, #181b20 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Turn off all animation (and the toggle's transition) for people who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * 5. Base page style: dark only, body text 14/20 in Geist.
+ * ------------------------------------------------------------------ */
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
 }

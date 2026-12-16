@@ -3,7 +3,7 @@
 Status progres proyek. Diperbarui oleh Claude Code di akhir tiap milestone.
 Detail tiap milestone ada di `CLAUDE.md` bagian 10 dan `docs/rencana.md`.
 
-**Milestone sekarang: 3 — Validasi**
+**Milestone sekarang: 4 — Screenshot** (Milestone 3 disetujui, menunggu aba-aba mulai)
 
 Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · **(saya)** saya tulis sendiri
 
@@ -33,9 +33,10 @@ Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · 
 
 ## 3. Validasi
 
-- [ ] Varian Home dengan pesan link tidak valid, rute `/preview/home-invalid` **(Claude)**
-- [ ] Server Action, validasi format dan protokol, tolak alamat internal (SSRF) **(saya)**
-- [ ] Sambungan form ke Server Action **(saya)**
+- [x] Varian Home dengan pesan link tidak valid, rute `/preview/home-invalid` **(Claude)**. Prop `invalid` di `LinkField` dan `HomeScreen`.
+- [x] Server Action, validasi format dan protokol, tolak alamat internal (SSRF) **(saya)**. `isValidUrl` di `app/action.ts`: `new URL()`, protokol `http:`/`https:`, daftar awalan IP privat dan host persis. Lolos 17/17 kasus uji. Belum menangani domain yang di-resolve DNS ke IP internal (bisa dibahas di Milestone 4).
+- [x] Input dipertahankan setelah submit (`defaultValue={state.link}`), tombol dan input `disabled` saat `pending` **(saya)**
+- [x] Sambungan form ke Server Action **(saya)**. `useActionState` di `LinkField`, action `linkValidation` di `app/action.ts`.
 
 ## 4. Screenshot
 
@@ -78,7 +79,7 @@ Perubahan tampilan yang saya minta mengalahkan isi `design-handoff/`. Catat di s
 
 | Tanggal | Perubahan | Alasan |
 |---|---|---|
-| — | Belum ada | — |
+| 2026-12-15 | Prop `invalid` dihapus dari `LinkField` dan `HomeScreen`. Tampilan invalid kini dari `state` hasil Server Action. Rute `/preview/home-invalid` dihapus lebih awal (rencana awal: Milestone 7). | Keputusan saya: satu sumber kebenaran (action), pratinjau tidak diperlukan lagi. |
 
 ## Ketidaksesuaian yang belum diputuskan
 
@@ -87,4 +88,6 @@ Perubahan tampilan yang saya minta mengalahkan isi `design-handoff/`. Catat di s
 | Langkah loading berbunyi "Capturing desktop and phone screenshots", padahal kita mengambil tiga screenshot (desktop, tablet, HP). | Pakai teks desain dulu. Keputusan di tangan saya. |
 | Focus ring field link: README bilang 4px `accent/20`, artboard 3px `accent` 22%. | Dipakai nilai artboard (`ring-3 ring-accent/22`), sesuai aturan "artboard yang asli". |
 | Tombol "Create mockup" di artboard `type="submit"`, CLAUDE.md minta `type="button"`. | Dipakai `type="button"` dengan `TODO(saya)`. Diganti saat form disambungkan. |
+| Artboard 02 menampilkan teks ketikan `your-site` di dalam input, tapi CLAUDE.md melarang nilai input. | Pratinjau `/preview/home-invalid` hanya menampilkan placeholder. Teks ketikan muncul sendiri saat form asli dipakai. |
+| Artboard 02 hanya setinggi 640 (latar grid 520), tanpa blok "Example results". | Dianggap potongan artboard. README: "same layout as Home", jadi blok contoh tetap tampil. |
 | Tampilan Home di layar kecil tidak digambar di artboard, hanya "recommended" di README (tombol di bawah field, lebar penuh, tinggi 48; headline 44/46). | Diterapkan sesuai rekomendasi README. Jarak lain di mobile memakai nilai desktop; dicek ulang di Milestone 7. |

@@ -34,7 +34,7 @@ Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · 
 ## 3. Validasi
 
 - [x] Varian Home dengan pesan link tidak valid, rute `/preview/home-invalid` **(Claude)**. Prop `invalid` di `LinkField` dan `HomeScreen`.
-- [x] Server Action, validasi format dan protokol, tolak alamat internal (SSRF) **(saya)**. `isValidUrl` di `app/action.ts`: `new URL()`, protokol `http:`/`https:`, daftar awalan IP privat dan host persis. Lolos 17/17 kasus uji. Belum menangani domain yang di-resolve DNS ke IP internal (bisa dibahas di Milestone 4).
+- [x] Server Action, validasi format dan protokol, tolak alamat internal (SSRF) **(saya)**. `isValidUrl` di `app/action.ts`: `new URL()`, protokol `http:`/`https:`, daftar awalan IP privat dan host persis. Lolos 17/17 kasus uji. Ditambah 2026-12-16: hostname di-resolve dengan `dns.lookup(..., { all: true })` dan semua IP dicek terhadap daftar privat IPv4 dan IPv6. Sisa risiko untuk Milestone 4: DNS rebinding dan redirect saat Playwright membuka halaman.
 - [x] Input dipertahankan setelah submit (`defaultValue={state.link}`), tombol dan input `disabled` saat `pending` **(saya)**
 - [x] Sambungan form ke Server Action **(saya)**. `useActionState` di `LinkField`, action `linkValidation` di `app/action.ts`.
 

@@ -1,11 +1,26 @@
+"use client";
+
 import {ExampleResults} from "@/components/example-results";
 import {LinkField} from "@/components/link-field";
+import {useActionState, useState} from "react";
+import {controller, type validationProps} from "@/app/action";
+import {LoadingScreen} from "@/components/loading-screen";
 
 // The Home screen (design README section 6, artboards 01-home and 02-home-invalid-link).
 // Used by "/". The invalid-link look comes from the Server Action's state inside LinkField.
 
+const initialState: validationProps = {
+  link: "",
+  invalid: false,
+};
+
 export default function HomeScreen() {
-  return (
+  const [state, validation, pending] = useActionState(controller, initialState);
+  const [loadingUrl, setLoadingUrl] = useState("");
+
+  return pending ? (
+    <LoadingScreen url={loadingUrl} />
+  ) : (
     <div className="relative flex-1 overflow-hidden">
       {/* Hero backdrop: 64px grid in `line` at 70%, 640px tall, fading out toward the bottom */}
       <div
@@ -24,7 +39,12 @@ export default function HomeScreen() {
             PNG.
           </p>
 
-          <LinkField />
+          <LinkField
+            state={state}
+            validation={validation}
+            pending={pending}
+            setLoadingUrl={setLoadingUrl}
+          />
         </section>
 
         <ExampleResults />

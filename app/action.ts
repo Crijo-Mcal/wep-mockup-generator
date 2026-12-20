@@ -10,19 +10,27 @@ export type validationProps = {
 };
 
 
-export async function linkValidation(prevState: validationProps, formData: FormData): Promise<validationProps> {
+export async function controller(prevState: validationProps, formData: FormData): Promise<validationProps> {
   const input = formData.get("url")?.toString() ?? "";
   const inputTrimmed = input.trim();
 
-  const isValid = await isValidUrl(inputTrimmed);
+  await new Promise((resolve) => setTimeout(resolve, 10000)); // Simulate a delay for demonstration purposes
+
+  return await linkValidation(inputTrimmed);
+
+}
+
+
+async function linkValidation(input: string): Promise<validationProps> {
+
+  const isValid = await isValidUrl(input);
   if (!isValid) {
     return {
-      link: inputTrimmed,
+      link: input,
       invalid: true,
       errorMessage: 'Invalid link format. Use a full address that starts with https://, for example https://your-site.com.',
     };
   }
-
 
   return {
     invalid: false,
@@ -47,14 +55,10 @@ async function isValidUrl(url: string): Promise<boolean> {
     ...Array.from({ length: 64 }, (_, i) => `100.${64 + i}.`),
   ];
 
-  // IPv6: cek dengan === (cocok persis)
-  const privateIPv6Exact = [
-    "::1", // loopback
-    "::",  // unspecified, setara 0.0.0.0
-  ];
-
   // IPv6: cek dengan startsWith
   const privateIPv6Prefixes = [
+    "::1", // loopback
+    "::",  // unspecified, setara 0.0.0.0
     "fc", "fd",                 // fc00::/7  unique local (private)
     "fe8", "fe9", "fea", "feb", // fe80::/10 link-local
     "::ffff:",                  // IPv4-mapped, contoh ::ffff:127.0.0.1
@@ -62,7 +66,7 @@ async function isValidUrl(url: string): Promise<boolean> {
 
 
   //all ip internal
-  const internalIps = [...privateIPv4Prefixes, ...privateIPv6Exact, ...privateIPv6Prefixes];
+  const internalIps = [...privateIPv4Prefixes, ...privateIPv6Prefixes];
 
   try {
     const urlObj = new URL(url);

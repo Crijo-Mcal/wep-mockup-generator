@@ -40,11 +40,13 @@ Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · 
 
 ## 4. Screenshot
 
-- [ ] Layout layar Loading, rute `/preview/loading` **(Claude)**
-- [ ] Layout layar Error, rute `/preview/error` **(Claude)**
+- [x] Layout layar Loading, rute `/preview/loading` **(Claude)**. `LoadingScreen` (prop `url`, `currentStep`), `ProgressBar`, `LoadingSteps`, `SkeletonCard`. Urutan judul lalu link mengikuti artboard, bukan teks README (link lalu judul).
+- [x] Layout layar Error, rute `/preview/error` **(Claude)**. `ErrorScreen` (prop `url`) dan `UrlChip`. Dicek di desktop dan lebar 375.
 - [ ] Playwright: satu screenshot, lalu tiga ukuran layar **(saya)**
 - [ ] Batas waktu, error umum, format respons **(saya)**
 - [ ] Menampilkan status loading dan error **(saya)**
+
+Keputusan 2026-12-19: tahap loading disimulasikan di browser. Satu request ke Server Action; selama menunggu, timer menaikkan `currentStep`. Tahap terakhir ditahan sampai jawaban server datang. Bisa diganti ke streaming (SSE) nanti tanpa mengubah `LoadingScreen`.
 
 ## 5. Mockup pertama
 

@@ -2,20 +2,22 @@
 
 import {Button} from "@/components/button";
 import {AlertCircleIcon, ArrowRightIcon, LinkIcon} from "@/components/icons";
-import {useActionState} from "react";
-import {linkValidation, type validationProps} from "@/app/action";
+import {validationProps} from "@/app/action";
+import {Dispatch, SetStateAction} from "react";
 
-const initialState: validationProps = {
-  link: "",
-  invalid: false,
+type LinkFieldProps = {
+  state: validationProps;
+  validation: (payload: FormData) => void;
+  pending: boolean;
+  setLoadingUrl: Dispatch<SetStateAction<string>>;
 };
 
-export function LinkField() {
-  const [state, validation, pending] = useActionState(
-    linkValidation,
-    initialState,
-  );
-
+export function LinkField({
+  state,
+  validation,
+  pending,
+  setLoadingUrl,
+}: LinkFieldProps) {
   // The box border: accent when invalid, line-strong otherwise.
   // Each box only draws its border at its own screen size (see the note above).
   const outerBorder = state.invalid
@@ -23,8 +25,15 @@ export function LinkField() {
     : "sm:border-line-strong";
   const innerBorder = state.invalid ? "border-accent" : "border-line-strong";
 
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    const formData = new FormData(event.currentTarget);
+    const url = formData.get("url")?.toString() ?? "";
+    setLoadingUrl(url);
+  }
+
   return (
     <form
+      onSubmit={handleSubmit}
       action={validation}
       className="mt-10 flex w-full max-w-[640px] flex-col gap-3"
     >

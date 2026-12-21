@@ -2,11 +2,11 @@
 
 import {Button} from "@/components/button";
 import {AlertCircleIcon, ArrowRightIcon, LinkIcon} from "@/components/icons";
-import {validationProps} from "@/app/action";
+import {ActionResult} from "@/app/action";
 import {Dispatch, SetStateAction} from "react";
 
-type LinkFieldProps = {
-  state: validationProps;
+export type LinkFieldProps = {
+  state: ActionResult;
   validation: (payload: FormData) => void;
   pending: boolean;
   setLoadingUrl: Dispatch<SetStateAction<string>>;
@@ -20,10 +20,12 @@ export function LinkField({
 }: LinkFieldProps) {
   // The box border: accent when invalid, line-strong otherwise.
   // Each box only draws its border at its own screen size (see the note above).
-  const outerBorder = state.invalid
-    ? "sm:border-accent"
-    : "sm:border-line-strong";
-  const innerBorder = state.invalid ? "border-accent" : "border-line-strong";
+  const outerBorder =
+    state.invalid === "invalid_url"
+      ? "sm:border-accent"
+      : "sm:border-line-strong";
+  const innerBorder =
+    state.invalid === "invalid_url" ? "border-accent" : "border-line-strong";
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     const formData = new FormData(event.currentTarget);
@@ -59,8 +61,10 @@ export function LinkField({
             disabled={pending}
             spellCheck={false}
             placeholder="https://your-site.vercel.app"
-            aria-invalid={state.invalid || undefined}
-            aria-describedby={state.invalid ? "url-error" : undefined}
+            aria-invalid={state.invalid === "invalid_url" || undefined}
+            aria-describedby={
+              state.invalid === "invalid_url" ? "url-error" : undefined
+            }
             className="h-full min-w-0 flex-1 bg-transparent font-mono text-base text-fg outline-none placeholder:text-muted"
           />
         </div>
@@ -76,7 +80,7 @@ export function LinkField({
         </Button>
       </div>
 
-      {state.invalid && (
+      {state.invalid === "invalid_url" && (
         <p
           id="url-error"
           role="alert"

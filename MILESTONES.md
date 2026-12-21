@@ -3,7 +3,7 @@
 Status progres proyek. Diperbarui oleh Claude Code di akhir tiap milestone.
 Detail tiap milestone ada di `CLAUDE.md` bagian 10 dan `docs/rencana.md`.
 
-**Milestone sekarang: 4 — Screenshot** (Milestone 3 disetujui, menunggu aba-aba mulai)
+**Milestone sekarang: 4 — Screenshot** (selesai 2026-12-21, menunggu persetujuan untuk lanjut ke Milestone 5)
 
 Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · **(saya)** saya tulis sendiri
 
@@ -42,9 +42,15 @@ Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · 
 
 - [x] Layout layar Loading, rute `/preview/loading` **(Claude)**. `LoadingScreen` (prop `url`, `currentStep`), `ProgressBar`, `LoadingSteps`, `SkeletonCard`. Urutan judul lalu link mengikuti artboard, bukan teks README (link lalu judul).
 - [x] Layout layar Error, rute `/preview/error` **(Claude)**. `ErrorScreen` (prop `url`) dan `UrlChip`. Dicek di desktop dan lebar 375.
-- [ ] Playwright: satu screenshot, lalu tiga ukuran layar **(saya)**
-- [ ] Batas waktu, error umum, format respons **(saya)**
-- [ ] Menampilkan status loading dan error **(saya)**
+- [x] Playwright: satu screenshot, lalu tiga ukuran layar **(saya)**. `desktopScreenshot(link, devices)` di `lib/playwright.ts`: `goto` sekali, lalu untuk tiap device `setViewportSize` dari tabel `deviceSizes` (desktop 1920×1080, tablet 768×1024, mobile 375×667), tunggu 4 detik, screenshot sebagai base64. `action.ts` sementara selalu meminta ketiga device.
+- [x] Batas waktu, error umum, format respons **(saya)**. `page.setDefaultTimeout(15000)` per langkah. `browser.close()` di `finally`. Format respons `ActionResult` di `app/action.ts`: status `invalid` (`"initial" | "success" | "invalid_url" | "capture_failed"`), `devices`, dan `images` (array `{ imageBase64, device }`). Validasi link dipindah ke `lib/linkValidation.ts`.
+- [x] Menampilkan status loading dan error **(saya)**. `page.tsx` memilih layar dengan `if`/`return`: `pending` → Loading, `capture_failed` → Error, sisanya Home. Error: "Try again" mengirim ulang link lewat form tersembunyi, "Use another link" berupa `<a href="/">` bergaya tombol secondary. Rute `/preview/loading` dan `/preview/error` dihapus lebih awal.
+
+Catatan untuk nanti:
+- Tombol back browser di layar Error keluar dari situs, karena Loading/Error/Home adalah state di satu halaman, bukan rute. Bisa dipertimbangkan rute atau parameter URL saat layar Results dibuat (Milestone 5).
+- `waitUntil: "networkidle"` dianjurkan untuk tidak dipakai oleh dokumentasi Playwright (situs dengan polling bisa kena timeout). Tunggu tetap 4 detik × jumlah device.
+- Risiko SSRF yang tersisa tetap: DNS rebinding dan redirect saat Playwright membuka halaman.
+- Gambar sudah sampai ke browser (`state.images`), tapi belum ditampilkan: itu Milestone 5.
 
 Keputusan 2026-12-19: tahap loading disimulasikan di browser. Satu request ke Server Action; selama menunggu, timer menaikkan `currentStep`. Tahap terakhir ditahan sampai jawaban server datang. Bisa diganti ke streaming (SSE) nanti tanpa mengubah `LoadingScreen`.
 
@@ -81,6 +87,7 @@ Perubahan tampilan yang saya minta mengalahkan isi `design-handoff/`. Catat di s
 
 | Tanggal | Perubahan | Alasan |
 |---|---|---|
+| 2026-12-21 | "Use another link" di layar Error jadi `<a href="/">` dengan class tombol secondary, bukan komponen `Button`. Rute `/preview/loading` dan `/preview/error` dihapus. | Satu elemen yang bisa diklik (tanpa tombol di dalam link); pratinjau tidak diperlukan karena layar sudah tersambung. |
 | 2026-12-15 | Prop `invalid` dihapus dari `LinkField` dan `HomeScreen`. Tampilan invalid kini dari `state` hasil Server Action. Rute `/preview/home-invalid` dihapus lebih awal (rencana awal: Milestone 7). | Keputusan saya: satu sumber kebenaran (action), pratinjau tidak diperlukan lagi. |
 
 ## Ketidaksesuaian yang belum diputuskan

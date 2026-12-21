@@ -14,11 +14,12 @@ const thingsToCheck = [
 type ErrorScreenProps = {
   /** The link that failed, shown in full (with https://). */
   url?: string;
+  validation: (payload: FormData) => void;
 };
 
 export function ErrorScreen({
-  // TODO(saya): pass the link that failed
   url = "https://project-name.vercel.app",
+  validation,
 }: ErrorScreenProps) {
   return (
     <main className="flex-1">
@@ -59,12 +60,22 @@ export function ErrorScreen({
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           {/* TODO(saya): run the capture again with the same link */}
-          <Button variant="primary">
-            <RotateCcwIcon size={18} />
-            Try again
-          </Button>
+          <form action={validation}>
+            <input type="hidden" name="url" value={url} />
+            <Button variant="primary" type="submit">
+              <RotateCcwIcon size={18} />
+              Try again
+            </Button>
+          </form>
+
           {/* TODO(saya): go back to Home with an empty link field */}
-          <Button variant="secondary">Use another link</Button>
+          <a
+            className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg border text-base leading-none font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
+            border-line-strong bg-line px-4 text-fg hover:bg-line-strong"
+            href="/"
+          >
+            Use another link
+          </a>
         </div>
       </section>
     </main>

@@ -79,6 +79,12 @@ Keputusan 2026-12-19: tahap loading disimulasikan di browser. Satu request ke Se
 - [ ] Sambungkan status loading dan error ke layar **(saya)**
 - [ ] Hapus rute pratinjau sementara **(saya)**
 
+Sisa dari Milestone 4:
+
+- [ ] Tombol "Cancel" di layar Loading: hentikan proses dan kembali ke Home **(saya)**
+- [ ] ESLint `no-html-link-for-pages` di `components/error-screen.tsx` ("Use another link"). Jangan langsung diganti `<Link>`: `<a>` memuat ulang halaman sehingga state error hilang **(saya)**
+- [ ] Keamanan: tangkal redirect ke alamat internal dan DNS rebinding saat Playwright membuka halaman. **Wajib selesai sebelum aplikasi online** **(saya)**
+
 ---
 
 ## Catatan perubahan desain
@@ -87,6 +93,7 @@ Perubahan tampilan yang saya minta mengalahkan isi `design-handoff/`. Catat di s
 
 | Tanggal | Perubahan | Alasan |
 |---|---|---|
+| 2026-12-21 | Blok "Example results" di Home memakai 4 gambar contoh statis dari Claude Design (`public/examples/template-1…4-*.png`, `next/image` dengan `fill`), bukan bingkai perangkat CSS. | Permintaan saya: Home tidak kosong lagi sebelum bingkai perangkat dibuat di Milestone 5–6. |
 | 2026-12-21 | "Use another link" di layar Error jadi `<a href="/">` dengan class tombol secondary, bukan komponen `Button`. Rute `/preview/loading` dan `/preview/error` dihapus. | Satu elemen yang bisa diklik (tanpa tombol di dalam link); pratinjau tidak diperlukan karena layar sudah tersambung. |
 | 2026-12-15 | Prop `invalid` dihapus dari `LinkField` dan `HomeScreen`. Tampilan invalid kini dari `state` hasil Server Action. Rute `/preview/home-invalid` dihapus lebih awal (rencana awal: Milestone 7). | Keputusan saya: satu sumber kebenaran (action), pratinjau tidak diperlukan lagi. |
 

@@ -3,7 +3,7 @@
 Status progres proyek. Diperbarui oleh Claude Code di akhir tiap milestone.
 Detail tiap milestone ada di `CLAUDE.md` bagian 10 dan `docs/rencana.md`.
 
-**Milestone sekarang: 4 — Screenshot** (selesai 2026-12-21, menunggu persetujuan untuk lanjut ke Milestone 5)
+**Milestone sekarang: 5 — Mockup pertama** (tersisa: tombol "Use a new link" dan unduhan PNG)
 
 Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · **(saya)** saya tulis sendiri
 
@@ -56,9 +56,11 @@ Keputusan 2026-12-19: tahap loading disimulasikan di browser. Satu request ke Se
 
 ## 5. Mockup pertama
 
-- [ ] Satu bingkai perangkat, stage, kartu hasil **(Claude)**
-- [ ] Kerangka layar Results, rute `/preview/results` **(Claude)**
-- [ ] Menempelkan screenshot ke bingkai **(saya)**
+- [x] Satu bingkai perangkat, stage, kartu hasil **(Claude)**. `BrowserFrame` (slot `children`), `Stage` (prop `transparent`), `ResultCard`. Layar tiruan: class `screen-placeholder` di `globals.css`.
+- [x] Kerangka layar Results **(Claude)**. Halaman sendiri di `app/results/page.tsx` (`/results`), bukan komponen layar seperti Loading dan Error. Baru berisi Template 3; Template 1, 2, 4, toggle, dan toolbar mobile menyusul di Milestone 6.
+- [x] Pindah dari Home ke `/results` setelah screenshot berhasil, dan membawa link serta gambarnya **(saya)**. Hasil disimpan di React Context (`components/result.tsx`, di memori browser, hilang saat refresh); `captureAndSave` di `app/page.tsx` mengisinya lalu `router.push("/results")`. Kalau kosong, `/results` memakai `return null` dan `useEffect` + `router.replace("/")`. Bukan `redirect()` saat render: di server Context selalu kosong, jadi muncul error "Could not validate `instant`".
+- [x] Menempelkan screenshot ke bingkai **(saya)**. Gambar desktop sebagai data URL base64 di `<img>` dalam `BrowserFrame`.
+- [ ] Tombol "Use a new link" kembali ke Home **(saya)**
 - [ ] Unduhan PNG **(saya)**
 
 ## 6. Empat template dan opsi transparan
@@ -93,6 +95,7 @@ Perubahan tampilan yang saya minta mengalahkan isi `design-handoff/`. Catat di s
 
 | Tanggal | Perubahan | Alasan |
 |---|---|---|
+| 2026-12-22 | Results jadi halaman terpisah `/results`, bukan layar yang dipilih lewat state di `app/page.tsx`. Rute `/preview/results` tidak dipakai. | Keputusan saya: tombol Back browser harus kembali ke Home, bukan keluar dari aplikasi. |
 | 2026-12-21 | Blok "Example results" di Home memakai 4 gambar contoh statis dari Claude Design (`public/examples/template-1…4-*.png`, `next/image` dengan `fill`), bukan bingkai perangkat CSS. | Permintaan saya: Home tidak kosong lagi sebelum bingkai perangkat dibuat di Milestone 5–6. |
 | 2026-12-21 | "Use another link" di layar Error jadi `<a href="/">` dengan class tombol secondary, bukan komponen `Button`. Rute `/preview/loading` dan `/preview/error` dihapus. | Satu elemen yang bisa diklik (tanpa tombol di dalam link); pratinjau tidak diperlukan karena layar sudah tersambung. |
 | 2026-12-15 | Prop `invalid` dihapus dari `LinkField` dan `HomeScreen`. Tampilan invalid kini dari `state` hasil Server Action. Rute `/preview/home-invalid` dihapus lebih awal (rencana awal: Milestone 7). | Keputusan saya: satu sumber kebenaran (action), pratinjau tidak diperlukan lagi. |

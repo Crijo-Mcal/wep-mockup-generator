@@ -55,6 +55,8 @@ export function ExampleResults() {
           alt="Example of Template 1: a website shown on a desktop browser, a tablet and a phone"
           fill
           sizes="(min-width: 1024px) 960px, 100vw"
+          // Visible right away on Home, so do not wait for lazy loading
+          loading="eager"
           className="object-cover"
         />
       </div>

@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
-import { Header } from "@/components/header";
+import type {Metadata} from "next";
+import {Bricolage_Grotesque, Geist, Geist_Mono} from "next/font/google";
+import {Header} from "@/components/header";
 import "./globals.css";
+import ResultsProvider from "@/components/result";
 
 // next/font downloads each font at build time and serves it from our own server.
 // `variable` exposes the font as a CSS variable; globals.css maps those variables
@@ -28,10 +29,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Web Mockup Generator",
-  description: "Paste a deployed project link and download device mockups of it as PNG.",
+  description:
+    "Paste a deployed project link and download device mockups of it as PNG.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({children}: LayoutProps<"/">) {
   return (
     <html
       lang="en"
@@ -39,8 +41,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         {/* The header is the same on every screen, so it lives in the root layout */}
-        <Header />
-        {children}
+        <ResultsProvider>
+          <Header />
+          {children}
+        </ResultsProvider>
       </body>
     </html>
   );

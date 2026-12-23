@@ -1,13 +1,13 @@
 "use client";
 
 import {BrowserFrame} from "@/components/browser-frame";
-import {Button} from "@/components/button";
 import {RotateCcwIcon} from "@/components/icons";
 import {ResultCard} from "@/components/result-card";
 import {UrlChip} from "@/components/url-chip";
 import {useResults} from "@/components/result";
 import {useRouter} from "next/navigation";
 import {useEffect} from "react";
+import Link from "next/link";
 
 // The Results page: /results
 // (design README section 6, artboards 05-results-desktop and 06-results-mobile).
@@ -41,11 +41,15 @@ export default function ResultsPage() {
         </div>
 
         {/* TODO(saya): go back to Home with an empty link field */}
-        <Button variant="secondary" aria-label="Use a new link">
+        <Link
+          href="/"
+          aria-label="Use a new link"
+          className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-line-strong bg-line px-4 text-base leading-none font-semibold text-fg hover:bg-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
           <RotateCcwIcon size={18} />
           <span className="sm:hidden">New link</span>
           <span className="max-sm:hidden">Use a new link</span>
-        </Button>
+        </Link>
       </div>
 
       {/* Two columns on desktop, one on small screens */}

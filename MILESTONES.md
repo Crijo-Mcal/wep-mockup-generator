@@ -3,7 +3,7 @@
 Status progres proyek. Diperbarui oleh Claude Code di akhir tiap milestone.
 Detail tiap milestone ada di `CLAUDE.md` bagian 10 dan `docs/rencana.md`.
 
-**Milestone sekarang: 5 — Mockup pertama** (tersisa: tombol "Use a new link" dan unduhan PNG)
+**Milestone sekarang: 5 — Mockup pertama** (tersisa: unduhan PNG)
 
 Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · **(saya)** saya tulis sendiri
 
@@ -60,7 +60,7 @@ Keputusan 2026-12-19: tahap loading disimulasikan di browser. Satu request ke Se
 - [x] Kerangka layar Results **(Claude)**. Halaman sendiri di `app/results/page.tsx` (`/results`), bukan komponen layar seperti Loading dan Error. Baru berisi Template 3; Template 1, 2, 4, toggle, dan toolbar mobile menyusul di Milestone 6.
 - [x] Pindah dari Home ke `/results` setelah screenshot berhasil, dan membawa link serta gambarnya **(saya)**. Hasil disimpan di React Context (`components/result.tsx`, di memori browser, hilang saat refresh); `captureAndSave` di `app/page.tsx` mengisinya lalu `router.push("/results")`. Kalau kosong, `/results` memakai `return null` dan `useEffect` + `router.replace("/")`. Bukan `redirect()` saat render: di server Context selalu kosong, jadi muncul error "Could not validate `instant`".
 - [x] Menempelkan screenshot ke bingkai **(saya)**. Gambar desktop sebagai data URL base64 di `<img>` dalam `BrowserFrame`.
-- [ ] Tombol "Use a new link" kembali ke Home **(saya)**
+- [x] Tombol "Use a new link" kembali ke Home **(saya)**. `Link` dari `next/link`; kolom link dikosongkan setelah berhasil lewat `defaultValue` di `LinkField`.
 - [ ] Unduhan PNG **(saya)**
 
 ## 6. Empat template dan opsi transparan
@@ -85,6 +85,7 @@ Sisa dari Milestone 4:
 
 - [ ] Tombol "Cancel" di layar Loading: hentikan proses dan kembali ke Home **(saya)**
 - [ ] ESLint `no-html-link-for-pages` di `components/error-screen.tsx` ("Use another link"). Jangan langsung diganti `<Link>`: `<a>` memuat ulang halaman sehingga state error hilang **(saya)**
+- [ ] Bedakan "link salah" dari "gangguan di server" **(saya)**. Sekarang, kalau internet server mati, `dns.lookup` gagal, `catch` di `isValidUrl` (`lib/linkValidation.ts`) mengembalikan `false`, dan pengguna melihat "Invalid link format" padahal link-nya benar. Perlu status baru di `ActionResult` (misalnya `server_error`) dengan pesan sendiri, bukan `invalid_url`. Perhatikan: kode error DNS untuk "internet mati" dan "domain tidak ada" bisa sama (`ENOTFOUND`), jadi perlu cara membedakannya. Teks pesan belum ada di desain.
 - [ ] Keamanan: tangkal redirect ke alamat internal dan DNS rebinding saat Playwright membuka halaman. **Wajib selesai sebelum aplikasi online** **(saya)**
 
 ---

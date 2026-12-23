@@ -3,7 +3,7 @@
 Status progres proyek. Diperbarui oleh Claude Code di akhir tiap milestone.
 Detail tiap milestone ada di `CLAUDE.md` bagian 10 dan `docs/rencana.md`.
 
-**Milestone sekarang: 5 — Mockup pertama** (tersisa: unduhan PNG)
+**Milestone sekarang: 5 — Mockup pertama** (selesai 2026-12-23, menunggu persetujuan untuk lanjut ke Milestone 6)
 
 Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · **(saya)** saya tulis sendiri
 
@@ -61,7 +61,12 @@ Keputusan 2026-12-19: tahap loading disimulasikan di browser. Satu request ke Se
 - [x] Pindah dari Home ke `/results` setelah screenshot berhasil, dan membawa link serta gambarnya **(saya)**. Hasil disimpan di React Context (`components/result.tsx`, di memori browser, hilang saat refresh); `captureAndSave` di `app/page.tsx` mengisinya lalu `router.push("/results")`. Kalau kosong, `/results` memakai `return null` dan `useEffect` + `router.replace("/")`. Bukan `redirect()` saat render: di server Context selalu kosong, jadi muncul error "Could not validate `instant`".
 - [x] Menempelkan screenshot ke bingkai **(saya)**. Gambar desktop sebagai data URL base64 di `<img>` dalam `BrowserFrame`.
 - [x] Tombol "Use a new link" kembali ke Home **(saya)**. `Link` dari `next/link`; kolom link dikosongkan setelah berhasil lewat `defaultValue` di `LinkField`.
-- [ ] Unduhan PNG **(saya)**
+- [x] Unduhan PNG **(saya)**. Library `html-to-image` (`toPng`) di `components/result-card.tsx`: `useRef` menunjuk pembungkus `Stage`, `pixelRatio` memperbesar hasil, lalu diunduh lewat `<a download>`.
+
+Catatan untuk Milestone 6:
+- Nama file selalu `mockup.png`; dengan empat template perlu nama berbeda.
+- Bentuk PNG mengikuti `Stage` di layar: 16:10 di desktop, 4:3 di layar kecil. Putuskan apakah hasil unduhan harus selalu sama.
+- Sudut PNG membulat dan transparan, karena `Stage` memakai `rounded`.
 
 ## 6. Empat template dan opsi transparan
 

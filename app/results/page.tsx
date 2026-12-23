@@ -16,7 +16,6 @@ import Link from "next/link";
 // mobile toolbar come in Milestone 6.
 
 export default function ResultsPage() {
-  // TODO(saya): replace with the link that was captured
   const {result} = useResults();
   const url = result?.link ?? "";
   const router = useRouter();
@@ -40,7 +39,6 @@ export default function ResultsPage() {
           <UrlChip url={url.replace(/^https?:\/\//, "")} />
         </div>
 
-        {/* TODO(saya): go back to Home with an empty link field */}
         <Link
           href="/"
           aria-label="Use a new link"
@@ -57,8 +55,6 @@ export default function ResultsPage() {
         <ResultCard title="Template 3" subtitle="Desktop only">
           {/* Placement on the stage (README section 7): left, top, width */}
           <div className="absolute top-[18%] left-[12%] w-[76%] sm:top-[14%] sm:left-[14%] sm:w-[72%]">
-            {/* TODO(saya): put the desktop screenshot inside BrowserFrame.
-                While it is empty, the stand-in page is shown. */}
             <BrowserFrame>
               <img
                 src={`data:image/png;base64,${desktop?.imageBase64}`}

@@ -35,8 +35,6 @@ export function ResultCard({
       pixelRatio: 2400 / element.offsetWidth,
     });
 
-    console.log(image);
-
     const link = document.createElement("a");
     link.href = image;
     link.download = "mockup.png";

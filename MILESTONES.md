@@ -3,7 +3,7 @@
 Status progres proyek. Diperbarui oleh Claude Code di akhir tiap milestone.
 Detail tiap milestone ada di `CLAUDE.md` bagian 10 dan `docs/rencana.md`.
 
-**Milestone sekarang: 5 — Mockup pertama** (selesai 2026-12-23, menunggu persetujuan untuk lanjut ke Milestone 6)
+**Milestone sekarang: 6 — Empat template dan opsi transparan** (dimulai 2026-12-25)
 
 Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · **(saya)** saya tulis sendiri
 
@@ -70,11 +70,14 @@ Catatan untuk Milestone 6:
 
 ## 6. Empat template dan opsi transparan
 
-- [ ] Bingkai perangkat lainnya (browser, tablet, HP, monitor) **(Claude)**
+- [ ] Bingkai perangkat lainnya **(Claude)**
+  - [x] HP: `MobileFrame`, layar tiruan `screen-placeholder-mobile`, kartu Template 2 di `/results`
+  - [ ] Tablet
+  - [ ] Monitor
 - [ ] Empat tata letak template sesuai README desain bagian 7 **(Claude)**
 - [ ] Tampilan toggle "Transparent background" **(Claude)**
 - [ ] Layar Results lengkap (desktop dan mobile), rute `/preview/results-transparent` **(Claude)**
-- [ ] Merender keempat template **(saya)**
+- [ ] Merender keempat template **(saya)**. Template 2 dan 3 sudah berisi screenshot. Ukuran screenshot HP diganti dari 375×667 ke 375×857 (`lib/playwright.ts`) supaya sama dengan bentuk layar `MobileFrame` (rasio 0.4375) dan tidak terpotong `object-cover`.
 - [ ] Logika transparan **(saya)**
 - [ ] Unduhan tiap gambar **(saya)**
 

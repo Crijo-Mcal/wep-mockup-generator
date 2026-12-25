@@ -180,6 +180,53 @@
     0% 0%;
 }
 
+/* The same stand-in page, drawn for the phone screen (.shot.p). */
+@utility screen-placeholder-mobile {
+  --k: #121418;
+  --g: #9AA1AB;
+  --l: #DFE2E5;
+  --a: #FF5A1F;
+  --w: #FFFFFF;
+  background-color: #F2F3F4;
+  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(var(--k),var(--k)),
+    linear-gradient(var(--g),var(--g)),
+    linear-gradient(var(--k),var(--k)),
+    linear-gradient(var(--k),var(--k)),
+    linear-gradient(var(--g),var(--g)),
+    linear-gradient(var(--g),var(--g)),
+    linear-gradient(var(--a),var(--a)),
+    linear-gradient(#1E2127,#1E2127),
+    linear-gradient(var(--l),var(--l)),
+    linear-gradient(var(--l),var(--l)),
+    linear-gradient(var(--w),var(--w));
+  background-size:
+    20% 2.2%,
+    8% 2.2%,
+    70% 4.5%,
+    52% 4.5%,
+    78% 1.6%,
+    60% 1.6%,
+    34% 4.5%,
+    84% 22%,
+    84% 10%,
+    84% 10%,
+    100% 8%;
+  background-position:
+    10% 2.965%,
+    91.304% 2.965%,
+    26.667% 14.66%,
+    16.667% 21.466%,
+    36.364% 28.963%,
+    20% 32.012%,
+    12.121% 38.743%,
+    50% 58.974%,
+    50% 80%,
+    50% 93.333%,
+    0% 0%;
+}
+
 /* Turn off all animation (and the toggle's transition) for people who ask for less motion */
 @media (prefers-reduced-motion: reduce) {
   *,

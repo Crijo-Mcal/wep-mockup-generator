@@ -4,8 +4,8 @@ import { ActionResult } from "@/app/action";
 import { Devices } from "@/app/action";
 
 const deviceSizes: Record<Devices, { width: number; height: number }> = {
-    desktop: { width: 1920, height: 1080 },
-    mobile: { width: 375, height: 857 },
+    desktop: { width: 1495, height: 718 },
+    mobile: { width: 430, height: 777 },
     tablet: { width: 768, height: 1024 },
 };
 

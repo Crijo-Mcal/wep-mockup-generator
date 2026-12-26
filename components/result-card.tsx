@@ -37,7 +37,7 @@ export function ResultCard({
 
     const link = document.createElement("a");
     link.href = image;
-    link.download = "mockup.png";
+    link.download = `${title}.png`;
     link.click();
   }
 

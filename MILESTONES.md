@@ -70,16 +70,16 @@ Catatan untuk Milestone 6:
 
 ## 6. Empat template dan opsi transparan
 
-- [ ] Bingkai perangkat lainnya **(Claude)**
-  - [x] HP: `MobileFrame`, layar tiruan `screen-placeholder-mobile`, kartu Template 2 di `/results`
-  - [ ] Tablet
-  - [ ] Monitor
-- [ ] Empat tata letak template sesuai README desain bagian 7 **(Claude)**
+- [x] Bingkai perangkat lainnya **(Claude)**
+  - [x] HP: `MobileFrame`, layar tiruan `screen-placeholder-mobile`, kartu "Phone only" di `/results`
+  - [x] Tablet: `TabletFrame`, dan susunan Template 1 (desktop + tablet + HP) di `/results`, sudah berisi screenshot
+  - [x] Laptop: `LaptopFrame` (prop `url`), di kartu "Desktop only" dan Template 1. Menggantikan Monitor dari desain.
+- [x] Empat tata letak template **(Claude)**. Tidak lagi persis README desain bagian 7; lihat catatan perubahan desain.
 - [ ] Tampilan toggle "Transparent background" **(Claude)**
 - [ ] Layar Results lengkap (desktop dan mobile), rute `/preview/results-transparent` **(Claude)**
-- [ ] Merender keempat template **(saya)**. Template 2 dan 3 sudah berisi screenshot. Ukuran screenshot HP diganti dari 375×667 ke 375×857 (`lib/playwright.ts`) supaya sama dengan bentuk layar `MobileFrame` (rasio 0.4375) dan tidak terpotong `object-cover`.
+- [x] Merender keempat template **(saya)**: gabungan, desktop, tablet, HP. Ukuran screenshot di `lib/playwright.ts` harus sama bentuknya dengan layar bingkainya, supaya tidak terpotong `object-cover`: desktop 1495×718, HP 430×777.
 - [ ] Logika transparan **(saya)**
-- [ ] Unduhan tiap gambar **(saya)**
+- [x] Unduhan tiap gambar **(saya)**. Nama file dari prop `title`: `Template 1.png` sampai `Template 4.png`.
 
 ## 7. Pemolesan
 
@@ -104,6 +104,11 @@ Perubahan tampilan yang saya minta mengalahkan isi `design-handoff/`. Catat di s
 
 | Tanggal | Perubahan | Alasan |
 |---|---|---|
+| 2026-12-26 | `TabletFrame` mengikuti bentuk iPad 11 inci (layar 768×1098): tepi logam, kamera, bar atas (jam, Wi-Fi, baterai) dan bar Safari dengan domain lewat prop `url`. Area situsnya 768×1024, sama dengan ukuran screenshot tablet. | Permintaan saya: tablet harus punya bagian-bagian seperti tablet asli. |
+| 2026-12-25 | Kartu "Desktop only" dan Template 1 memakai layar laptop (`LaptopFrame`): tepi logam, kamera, dan bar setinggi Chrome, tanpa badan keyboard. Menggantikan `BrowserFrame` (filenya dihapus). Template Monitor dari desain tidak dibuat. | Permintaan saya: tampilannya seperti laptop, cukup layarnya saja. |
+| 2026-12-25 | Tambah template "Tablet only" di `/results` dan urutan baru: 1 Desktop + Tablet + Phone, 2 Desktop, 3 Tablet, 4 Phone. Di desain: 2 Phone, 3 Desktop, 4 Monitor. Contoh di Home masih memakai urutan lama. | Permintaan saya: tablet di Template 1 terlalu kecil, jadi perlu kartu sendiri seperti desktop dan HP. |
+| 2026-12-25 | Layar `MobileFrame` berbentuk 430×932 (iPhone 14 Pro Max), bukan mengikuti bingkai 9:19.5. Sudut juga mengikuti iPhone 14 Pro Max. Layarnya punya bar atas (jam, Dynamic Island, sinyal, baterai) dan tombol Safari di bawah situs (kembali, domain lewat prop `url`, titik tiga), mengikuti foto iPhone saya. Area situsnya 430×777. Posisi atas kartu "Phone only" di desktop jadi 10% supaya tetap di tengah. | Keputusan saya: HP saya jadi patokan, dan mockup harus terlihat seperti Safari di iPhone. |
+| 2026-12-25 | Area situs di bingkai desktop berbentuk 1495×718, bukan mengikuti bingkai 16:10. Screenshot desktop juga 1495×718 (`lib/playwright.ts`). | Keputusan saya: viewport laptop saya jadi patokan, dan screenshot tidak boleh terpotong. |
 | 2026-12-22 | Results jadi halaman terpisah `/results`, bukan layar yang dipilih lewat state di `app/page.tsx`. Rute `/preview/results` tidak dipakai. | Keputusan saya: tombol Back browser harus kembali ke Home, bukan keluar dari aplikasi. |
 | 2026-12-21 | Blok "Example results" di Home memakai 4 gambar contoh statis dari Claude Design (`public/examples/template-1…4-*.png`, `next/image` dengan `fill`), bukan bingkai perangkat CSS. | Permintaan saya: Home tidak kosong lagi sebelum bingkai perangkat dibuat di Milestone 5–6. |
 | 2026-12-21 | "Use another link" di layar Error jadi `<a href="/">` dengan class tombol secondary, bukan komponen `Button`. Rute `/preview/loading` dan `/preview/error` dihapus. | Satu elemen yang bisa diklik (tanpa tombol di dalam link); pratinjau tidak diperlukan karena layar sudah tersambung. |

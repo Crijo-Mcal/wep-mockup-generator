@@ -18,7 +18,7 @@ type MobileFrameProps = {
 
 export function MobileFrame({url = "your-site.com", children}: MobileFrameProps) {
   return (
-    <div className="relative aspect-[468/970] rounded-[15.81%/7.63%] bg-[#0b0b0d] shadow-[0_0_0_1px_rgba(255,255,255,.16),0_24px_48px_-18px_rgba(0,0,0,.6)]">
+    <div className="relative aspect-[468/970] rounded-[15.81%/7.63%] bg-[#0b0b0d] shadow-[0_0_0_1px_#43474e,0_4px_6px_-2px_rgba(0,0,0,.5),0_12px_18px_-6px_rgba(0,0,0,.75)]">
       {/* The screen: the frame minus its bezel */}
       <div className="absolute inset-x-[4.06%] inset-y-[1.96%] overflow-hidden rounded-[12.79%/5.9%] bg-[#0e0e0e]">
         <StatusBar />

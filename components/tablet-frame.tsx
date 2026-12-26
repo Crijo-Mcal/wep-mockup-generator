@@ -6,7 +6,7 @@ import type {ReactNode} from "react";
 // Shape, in the pixels of the tablet screenshot (lib/playwright.ts):
 //   screen 768x1098: 74 of bars (status bar 24 + Safari 50) + 1024 of website
 //   panel  828x1158: the screen plus a black bezel of 30
-//   body   836x1166: the panel plus a metal edge of 4
+//   body   836x1166: the panel plus a dark edge of 4, with the same thin line as MobileFrame
 // If the tablet screenshot size changes, change these too.
 
 type TabletFrameProps = {
@@ -18,7 +18,7 @@ type TabletFrameProps = {
 
 export function TabletFrame({url = "your-site.com", children}: TabletFrameProps) {
   return (
-    <div className="relative aspect-[836/1166] rounded-[6.7%/4.8%] bg-linear-to-b from-[#c9ced5] to-[#8d949e] shadow-[0_24px_48px_-18px_rgba(0,0,0,.6)]">
+    <div className="relative aspect-[836/1166] rounded-[6.7%/4.8%] bg-[#0b0b0d] shadow-[0_0_0_1px_#43474e,0_4px_6px_-2px_rgba(0,0,0,.5),0_12px_18px_-6px_rgba(0,0,0,.75)]">
       {/* Panel: the black bezel */}
       <div className="absolute inset-x-[.48%] inset-y-[.34%] rounded-[6.28%/4.49%] bg-[#0b0b0d]">
         {/* Camera */}

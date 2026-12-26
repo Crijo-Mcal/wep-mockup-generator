@@ -75,10 +75,10 @@ Catatan untuk Milestone 6:
   - [x] Tablet: `TabletFrame`, dan susunan Template 1 (desktop + tablet + HP) di `/results`, sudah berisi screenshot
   - [x] Laptop: `LaptopFrame` (prop `url`), di kartu "Desktop only" dan Template 1. Menggantikan Monitor dari desain.
 - [x] Empat tata letak template **(Claude)**. Tidak lagi persis README desain bagian 7; lihat catatan perubahan desain.
-- [ ] Tampilan toggle "Transparent background" **(Claude)**
+- [x] Tampilan pilihan latar **(Claude)**: `BackgroundPicker` (prop `selected`) di bawah link di `/results`, menggantikan toggle "Transparent background"
 - [ ] Layar Results lengkap (desktop dan mobile), rute `/preview/results-transparent` **(Claude)**
 - [x] Merender keempat template **(saya)**: gabungan, desktop, tablet, HP. Ukuran screenshot di `lib/playwright.ts` harus sama bentuknya dengan layar bingkainya, supaya tidak terpotong `object-cover`: desktop 1495×718, HP 430×777.
-- [ ] Logika transparan **(saya)**
+- [x] Logika transparan **(saya)**: `useState` di `/results`, dan `toPng` tanpa latar saat "transparent"
 - [x] Unduhan tiap gambar **(saya)**. Nama file dari prop `title`: `Template 1.png` sampai `Template 4.png`.
 
 ## 7. Pemolesan
@@ -104,6 +104,9 @@ Perubahan tampilan yang saya minta mengalahkan isi `design-handoff/`. Catat di s
 
 | Tanggal | Perubahan | Alasan |
 |---|---|---|
+| 2026-12-26 | Latar mockup (`Stage`) gelap dengan cahaya oranye di kanan atas dan kiri bawah (daftar `backgrounds` di `components/stage.tsx`), bukan abu-abu terang `#DFE2E5`. Pilihan sementara. | Permintaan saya: latar polos kurang menarik. |
+| 2026-12-26 | Pilihan latar (Transparent, Dark, Light) di bawah link, satu untuk semua template, menggantikan toggle "Transparent background". | Keputusan saya: pengguna memilih dari beberapa opsi latar. Dark untuk situs gelap, Light (hijau sage lembut) untuk situs terang. |
+| 2026-12-26 | Tepi laptop dan tablet hitam dengan satu garis tipis abu-abu gelap yang padat (`#43474e`), sama di ketiga perangkat, menggantikan tepi logam terang. Bayangan ketiga perangkat lebih pendek dan lebih gelap, supaya terasa di bawahnya dan tidak terpotong di PNG. | Permintaan saya: garis putihnya terlalu tebal dan tidak terlihat profesional. |
 | 2026-12-26 | `TabletFrame` mengikuti bentuk iPad 11 inci (layar 768×1098): tepi logam, kamera, bar atas (jam, Wi-Fi, baterai) dan bar Safari dengan domain lewat prop `url`. Area situsnya 768×1024, sama dengan ukuran screenshot tablet. | Permintaan saya: tablet harus punya bagian-bagian seperti tablet asli. |
 | 2026-12-25 | Kartu "Desktop only" dan Template 1 memakai layar laptop (`LaptopFrame`): tepi logam, kamera, dan bar setinggi Chrome, tanpa badan keyboard. Menggantikan `BrowserFrame` (filenya dihapus). Template Monitor dari desain tidak dibuat. | Permintaan saya: tampilannya seperti laptop, cukup layarnya saja. |
 | 2026-12-25 | Tambah template "Tablet only" di `/results` dan urutan baru: 1 Desktop + Tablet + Phone, 2 Desktop, 3 Tablet, 4 Phone. Di desain: 2 Phone, 3 Desktop, 4 Monitor. Contoh di Home masih memakai urutan lama. | Permintaan saya: tablet di Template 1 terlalu kecil, jadi perlu kartu sendiri seperti desktop dan HP. |

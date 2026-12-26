@@ -3,7 +3,7 @@
 import type {ReactNode} from "react";
 import {Button} from "@/components/button";
 import {DownloadIcon} from "@/components/icons";
-import {Stage} from "@/components/stage";
+import {Stage, type BackgroundName} from "@/components/stage";
 import {useRef} from "react";
 import {toPng} from "html-to-image";
 
@@ -14,7 +14,7 @@ import {toPng} from "html-to-image";
 type ResultCardProps = {
   title: string;
   subtitle: string;
-  transparent?: boolean;
+  background?: BackgroundName;
   /** The device frames, already placed on the stage. */
   children: ReactNode;
 };
@@ -22,7 +22,7 @@ type ResultCardProps = {
 export function ResultCard({
   title,
   subtitle,
-  transparent,
+  background,
   children,
 }: ResultCardProps) {
   const mockupRef = useRef<HTMLDivElement>(null);
@@ -33,6 +33,7 @@ export function ResultCard({
 
     const image = await toPng(element, {
       pixelRatio: 2400 / element.offsetWidth,
+      style: background === "transparent" ? {background: "none"} : undefined,
     });
 
     const link = document.createElement("a");
@@ -43,9 +44,10 @@ export function ResultCard({
 
   return (
     <article className="rounded-2xl border border-line bg-surface px-3 pt-3 pb-3.5 sm:pb-4">
-      <div ref={mockupRef}>
-        <Stage transparent={transparent}>{children}</Stage>
-      </div>
+      <Stage background={background} ref={mockupRef}>
+        {children}
+      </Stage>
+
       <div className="mt-3.5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:px-1">
         <div className="max-sm:px-0.5">
           <h2 className="text-md font-semibold">{title}</h2>

@@ -1,5 +1,7 @@
 "use client";
 
+import {BackgroundPicker} from "@/components/background-picker";
+import {type BackgroundName} from "@/components/stage";
 import {LaptopFrame} from "@/components/laptop-frame";
 import {MobileFrame} from "@/components/mobile-frame";
 import {RotateCcwIcon} from "@/components/icons";
@@ -8,18 +10,19 @@ import {UrlChip} from "@/components/url-chip";
 import {useResults} from "@/components/result";
 import {TabletFrame} from "@/components/tablet-frame";
 import {useRouter} from "next/navigation";
-import {useEffect} from "react";
+import {useEffect, useState} from "react";
 import Link from "next/link";
 
 // The Results page: /results
 // (design README section 6, artboards 05-results-desktop and 06-results-mobile).
-// The "Transparent background" toggle and the sticky mobile toolbar come later
-// in Milestone 6.
+// One background choice (BackgroundPicker) applies to all four templates.
 
 export default function ResultsPage() {
   const {result} = useResults();
   const url = result?.link ?? "";
   const router = useRouter();
+  const [backgroundOption, setBackgroundOption] =
+    useState<BackgroundName>("transparent");
 
   useEffect(() => {
     if (!result) router.replace("/");
@@ -40,6 +43,10 @@ export default function ResultsPage() {
           </h1>
           {/* Shown without https:// */}
           <UrlChip url={url.replace(/^https?:\/\//, "")} />
+          <BackgroundPicker
+            selected={backgroundOption}
+            onSelect={setBackgroundOption}
+          />
         </div>
 
         <Link
@@ -55,10 +62,14 @@ export default function ResultsPage() {
 
       {/* Two columns on desktop, one on small screens */}
       <div className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(min(440px,100%),1fr))] gap-4 sm:mt-8 sm:gap-6">
-        <ResultCard title="Template 1" subtitle="Desktop + Tablet + Phone">
+        <ResultCard
+          title="Template 1"
+          subtitle="Desktop + Tablet + Phone"
+          background={backgroundOption}
+        >
           {/* Laptop at the back, tablet and phone in front of it on the right.
               Later devices are drawn on top of earlier ones. */}
-          <div className="absolute top-[13%] left-[5%] w-[73%] sm:top-[10%] sm:left-[6%] sm:w-[71%]">
+          <div className="absolute top-[13%] left-[4%] w-[72%] sm:top-[10%] sm:left-[4%] sm:w-[70%]">
             <LaptopFrame url={url}>
               <img
                 src={`data:image/png;base64,${desktop?.imageBase64}`}
@@ -67,7 +78,7 @@ export default function ResultsPage() {
               />
             </LaptopFrame>
           </div>
-          <div className="absolute bottom-[8%] left-[58%] w-[22%] sm:left-[60%] sm:w-[21%]">
+          <div className="absolute bottom-[8%] left-[62%] w-[20.5%] sm:left-[63%] sm:w-[19.5%]">
             <TabletFrame url={url}>
               <img
                 src={`data:image/png;base64,${tablet?.imageBase64}`}
@@ -76,7 +87,7 @@ export default function ResultsPage() {
               />
             </TabletFrame>
           </div>
-          <div className="absolute bottom-[8%] left-[82.5%] w-[12%] sm:w-[11.5%]">
+          <div className="absolute bottom-[8%] left-[85.5%] w-[11%]">
             <MobileFrame url={url}>
               <img
                 src={`data:image/png;base64,${mobile?.imageBase64}`}
@@ -87,7 +98,11 @@ export default function ResultsPage() {
           </div>
         </ResultCard>
 
-        <ResultCard title="Template 2" subtitle="Desktop only">
+        <ResultCard
+          title="Template 2"
+          subtitle="Desktop only"
+          background={backgroundOption}
+        >
           {/* Not in the design: a laptop, centered on the stage */}
           <div className="absolute top-[19%] left-[8%] w-[84%] sm:top-[15%] sm:left-[11%] sm:w-[78%]">
             <LaptopFrame url={url}>
@@ -100,7 +115,11 @@ export default function ResultsPage() {
           </div>
         </ResultCard>
 
-        <ResultCard title="Template 3" subtitle="Tablet only">
+        <ResultCard
+          title="Template 3"
+          subtitle="Tablet only"
+          background={backgroundOption}
+        >
           {/* Not in the design. The tablet is centered: it is tall, so its width
               is small enough to keep the whole frame inside the stage. */}
           <div className="absolute top-[8%] left-[27.5%] w-[45%] sm:top-[7.5%] sm:left-[31%] sm:w-[38%]">
@@ -114,7 +133,11 @@ export default function ResultsPage() {
           </div>
         </ResultCard>
 
-        <ResultCard title="Template 4" subtitle="Phone only">
+        <ResultCard
+          title="Template 4"
+          subtitle="Phone only"
+          background={backgroundOption}
+        >
           {/* Placement on the stage (README section 7): left, top, width */}
           <div className="absolute top-[13%] left-[39%] w-[22%] sm:top-[10%] sm:left-[38%] sm:w-[24%]">
             <MobileFrame url={url}>

@@ -6,7 +6,7 @@ import type {ReactNode} from "react";
 // Shape, in the pixels of the desktop screenshot (lib/playwright.ts):
 //   screen 1495x805: 87 of browser bar (as in Chrome) + 718 of website
 //   panel  1535x853: the screen plus a black bezel of 20 (28 on top)
-//   lid    1545x863: the panel plus a metal edge of 5
+//   lid    1545x863: the panel plus a dark edge of 5, with the same thin line as MobileFrame
 // If the desktop screenshot size changes, change these too.
 
 type LaptopFrameProps = {
@@ -19,8 +19,8 @@ type LaptopFrameProps = {
 export function LaptopFrame({url = "your-site.com", children}: LaptopFrameProps) {
   return (
     <div className="relative aspect-[1545/863]">
-      {/* Lid: the metal edge around the panel */}
-      <div className="absolute inset-0 rounded-[2.2%/3.94%] bg-linear-to-b from-[#c9ced5] to-[#8d949e] shadow-[0_28px_56px_-20px_rgba(0,0,0,.55)]">
+      {/* Lid: the dark edge around the panel */}
+      <div className="absolute inset-0 rounded-[2.2%/3.94%] bg-[#0b0b0d] shadow-[0_0_0_1px_#43474e,0_4px_6px_-2px_rgba(0,0,0,.5),0_16px_24px_-8px_rgba(0,0,0,.75)]">
         {/* Panel: the black bezel */}
         <div className="absolute inset-x-[.32%] inset-y-[.58%] rounded-[1.95%/3.5%] bg-[#0b0b0d]">
           {/* Camera */}

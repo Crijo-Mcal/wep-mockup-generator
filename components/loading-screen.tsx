@@ -52,8 +52,11 @@ export function LoadingScreen({
 
         <LoadingSteps currentStep={currentStep} />
 
-        {/* TODO(saya): stop the capture and go back to Home */}
-        <Button variant="ghost" className="mt-6 px-3">
+        <Button
+          variant="primary"
+          className="mt-10 h-12 min-w-40 px-8"
+          onClick={() => window.location.reload()}
+        >
           Cancel
         </Button>
       </section>

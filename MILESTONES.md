@@ -3,7 +3,7 @@
 Status progres proyek. Diperbarui oleh Claude Code di akhir tiap milestone.
 Detail tiap milestone ada di `CLAUDE.md` bagian 10 dan `docs/rencana.md`.
 
-**Milestone sekarang: 6 — Empat template dan opsi transparan** (dimulai 2026-12-25)
+**Milestone sekarang: 7 — Pemolesan** (dimulai 2026-12-26). Milestone 6 selesai (2026-12-26).
 
 Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · **(saya)** saya tulis sendiri
 
@@ -76,7 +76,7 @@ Catatan untuk Milestone 6:
   - [x] Laptop: `LaptopFrame` (prop `url`), di kartu "Desktop only" dan Template 1. Menggantikan Monitor dari desain.
 - [x] Empat tata letak template **(Claude)**. Tidak lagi persis README desain bagian 7; lihat catatan perubahan desain.
 - [x] Tampilan pilihan latar **(Claude)**: `BackgroundPicker` (prop `selected`) di bawah link di `/results`, menggantikan toggle "Transparent background"
-- [ ] Layar Results lengkap (desktop dan mobile), rute `/preview/results-transparent` **(Claude)**
+- [x] Layar Results lengkap (desktop dan mobile) **(Claude)**. Tanpa rute `/preview/results-transparent`: pilihan latar langsung ada di `/results`. Toolbar mobile dipindah ke Milestone 7.
 - [x] Merender keempat template **(saya)**: gabungan, desktop, tablet, HP. Ukuran screenshot di `lib/playwright.ts` harus sama bentuknya dengan layar bingkainya, supaya tidak terpotong `object-cover`: desktop 1495×718, HP 430×777.
 - [x] Logika transparan **(saya)**: `useState` di `/results`, dan `toPng` tanpa latar saat "transparent"
 - [x] Unduhan tiap gambar **(saya)**. Nama file dari prop `title`: `Template 1.png` sampai `Template 4.png`.
@@ -86,15 +86,27 @@ Catatan untuk Milestone 6:
 - [ ] Periksa tampilan di lebar 390, 640, dan 1280 **(Claude)**
 - [ ] Periksa aksesibilitas (README desain bagian 10) **(Claude)**
 - [ ] Rapikan tampilan sesuai perbaikan desain **(Claude)**
-- [ ] Sambungkan status loading dan error ke layar **(saya)**
-- [ ] Hapus rute pratinjau sementara **(saya)**
+- [x] Sambungkan status loading dan error ke layar **(saya)**. Sudah di `app/page.tsx` sejak Milestone 4.
+- [x] Hapus rute pratinjau sementara **(saya)**. Sudah terhapus, `app/preview` tidak ada lagi.
+
+Sisa dari Milestone 6 (keputusan saya, 2026-12-26):
+
+- [ ] Gambar contoh di Home (`public/examples/`, `components/example-results.tsx`) masih memakai bingkai, urutan, dan latar lama; samakan dengan hasil aplikasi sekarang **(Claude)**
+- [ ] Toolbar yang menempel di layar HP: putuskan masih perlu atau tidak, karena pilihan latar sudah ada di bawah link **(saya memutuskan, Claude membuat tampilannya)**
 
 Sisa dari Milestone 4:
 
-- [ ] Tombol "Cancel" di layar Loading: hentikan proses dan kembali ke Home **(saya)**
-- [ ] ESLint `no-html-link-for-pages` di `components/error-screen.tsx` ("Use another link"). Jangan langsung diganti `<Link>`: `<a>` memuat ulang halaman sehingga state error hilang **(saya)**
+- [x] Tombol "Cancel" di layar Loading: kembali ke Home dengan memuat ulang halaman. Proses di server dibiarkan selesai sendiri **(saya)**
+- [ ] ESLint `no-html-link-for-pages` di `components/error-screen.tsx` ("Use another link"). Jangan langsung diganti `<Link>`: `<a>` memuat ulang halaman sehingga state error hilang. Selesai sendiri kalau `ErrorScreen` jadi dihapus **(saya)**
 - [ ] Bedakan "link salah" dari "gangguan di server" **(saya)**. Sekarang, kalau internet server mati, `dns.lookup` gagal, `catch` di `isValidUrl` (`lib/linkValidation.ts`) mengembalikan `false`, dan pengguna melihat "Invalid link format" padahal link-nya benar. Perlu status baru di `ActionResult` (misalnya `server_error`) dengan pesan sendiri, bukan `invalid_url`. Perhatikan: kode error DNS untuk "internet mati" dan "domain tidak ada" bisa sama (`ENOTFOUND`), jadi perlu cara membedakannya. Teks pesan belum ada di desain.
 - [ ] Keamanan: tangkal redirect ke alamat internal dan DNS rebinding saat Playwright membuka halaman. **Wajib selesai sebelum aplikasi online** **(saya)**
+- [ ] Rate limit per IP di `app/action.ts`, dicek sebelum Playwright dibuka (saran: 3 kali per menit), supaya Create dan Cancel berulang tidak membebani server. Kalau kena batas, tampilkan pesan "tunggu sebentar" di Home dekat kolom link (status baru di `ActionResult`, misalnya `rate_limited`; teks Inggrisnya belum ada di desain). **Wajib selesai sebelum aplikasi online** **(saya)**
+
+Penanganan error (keputusan saya, 2026-12-26):
+
+- [ ] Link gagal dibuka (`capture_failed`): pesannya tampil di Home dekat kolom link, seperti link tidak valid. Menggantikan layar `ErrorScreen` **(saya)**
+- [x] `app/not-found.tsx`: halaman 404 dengan gaya aplikasi. Teksnya dibuat Claude karena tidak ada di desain **(Claude)**
+- [x] `app/error.tsx`: jaring pengaman untuk crash tak terduga (seperti halaman 500). Tampilan **(Claude)**; `"use client"` dan `retry` **(saya)**
 
 ---
 
@@ -104,6 +116,9 @@ Perubahan tampilan yang saya minta mengalahkan isi `design-handoff/`. Catat di s
 
 | Tanggal | Perubahan | Alasan |
 |---|---|---|
+| 2026-12-26 | Tombol "Cancel" di layar Loading memakai gaya primary (oranye) dan lebih besar (tinggi 48), bukan ghost (teks saja). | Permintaan saya: tombolnya tidak jelas terlihat. |
+| 2026-12-26 | Halaman crash baru (`app/error.tsx`): "Something went wrong", tombol "Try again" dan "Back to home", mengikuti gaya layar Error. | Keputusan saya: crash tak terduga perlu halaman sendiri, dan desain tidak punya. |
+| 2026-12-26 | Halaman 404 baru (`app/not-found.tsx`): "Page not found" dan tombol "Back to home", mengikuti gaya layar Error. | Keputusan saya: 404 bawaan Next.js terlalu polos. |
 | 2026-12-26 | Latar mockup (`Stage`) gelap dengan cahaya oranye di kanan atas dan kiri bawah (daftar `backgrounds` di `components/stage.tsx`), bukan abu-abu terang `#DFE2E5`. Pilihan sementara. | Permintaan saya: latar polos kurang menarik. |
 | 2026-12-26 | Pilihan latar (Transparent, Dark, Light) di bawah link, satu untuk semua template, menggantikan toggle "Transparent background". | Keputusan saya: pengguna memilih dari beberapa opsi latar. Dark untuk situs gelap, Light (hijau sage lembut) untuk situs terang. |
 | 2026-12-26 | Tepi laptop dan tablet hitam dengan satu garis tipis abu-abu gelap yang padat (`#43474e`), sama di ketiga perangkat, menggantikan tepi logam terang. Bayangan ketiga perangkat lebih pendek dan lebih gelap, supaya terasa di bawahnya dan tidak terpotong di PNG. | Permintaan saya: garis putihnya terlalu tebal dan tidak terlihat profesional. |

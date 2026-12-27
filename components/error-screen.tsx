@@ -1,82 +1,120 @@
 import {Button} from "@/components/button";
-import {AlertTriangleIcon, RotateCcwIcon} from "@/components/icons";
-import {UrlChip} from "@/components/url-chip";
+import {ChevronDownIcon, GlobeIcon, RotateCcwIcon} from "@/components/icons";
 
-// The Error screen (design README section 6, artboard 03-error-site-unreachable).
-// Shown when the site could not be opened or captured.
+// The Error screen. One layout for both kinds of errors:
+// - "validation": the link itself is wrong, so trying the same link again won't help
+// - "capture":    the link is fine, but the site could not be opened
+// The title and the message are the focus. Everything else stays small and quiet.
 
-const thingsToCheck = [
-  "The address has a typo, or the site isn't deployed yet.",
-  "The site is down or needs a login to open.",
-  "The site's server blocks automated access.",
-];
+export type ErrorType = "capture_failed" | "invalid_url";
+
+type ErrorContent = {
+  title: string;
+  thingsToCheck: string[];
+};
+
+// Everything that differs between the two errors lives here.
+// Record: every ErrorType must have an entry, so a missing one is a type error.
+const errorContent: Record<ErrorType, ErrorContent> = {
+  invalid_url: {
+    title: "This link isn't valid",
+    thingsToCheck: [
+      "It starts with https:// or http://.",
+      "The domain has no typo and really exists.",
+      "It is a public site, not localhost or a private address.",
+    ],
+  },
+  capture_failed: {
+    title: "Can't open this site",
+    thingsToCheck: [
+      "The address has a typo, or the site isn't deployed yet.",
+      "The site is down or needs a login to open.",
+      "The site's server blocks automated access.",
+    ],
+  },
+};
 
 type ErrorScreenProps = {
+  /** Which error to show. */
+  type: ErrorType;
+  /** The message from the server, shown under the title. */
+  errorMessage?: string;
   /** The link that failed, shown in full (with https://). */
   url?: string;
   validation: (payload: FormData) => void;
 };
 
 export function ErrorScreen({
-  url = "https://project-name.vercel.app",
+  type,
+  errorMessage,
+  url,
   validation,
 }: ErrorScreenProps) {
+  const {title, thingsToCheck} = errorContent[type];
+  const canRetry = type === "capture_failed";
+
   return (
-    <main className="flex-1">
-      {/* role="alert": screen readers read this block out as soon as it appears */}
-      <section
-        role="alert"
-        className="mx-auto flex w-full max-w-[600px] flex-col items-center px-6 py-24 text-center"
-      >
-        <div className="flex size-14 items-center justify-center rounded-2xl border border-accent/40 bg-accent/12 text-accent">
-          <AlertTriangleIcon size={28} />
+    <main className="flex-1 px-6 py-24 sm:py-32">
+      <section className="mx-auto flex w-full max-w-[640px] flex-col items-center text-center">
+        {/* The focus. role="alert": screen readers read this block out as soon as it appears */}
+        <div role="alert" className="flex w-full flex-col items-center">
+          <h1 className="font-display text-4xl font-bold tracking-[-0.04em] text-balance sm:text-5xl">
+            {title}
+          </h1>
+
+          <p className="mt-5 max-w-[520px] text-xl font-medium text-pretty text-danger">
+            {errorMessage}
+          </p>
+
+          {/* The link that failed: plain text, so it doesn't look like a button */}
+          <p className="mt-4 flex max-w-full items-center gap-2 font-mono text-base text-muted">
+            <GlobeIcon size={16} className="flex-none" />
+            <span className="truncate">{url || "No link entered"}</span>
+          </p>
         </div>
 
-        <h1 className="mt-6 font-display text-4xl font-bold tracking-[-0.035em] text-balance">
-          Can&apos;t open this site
-        </h1>
+        <div className="mt-10 flex w-full flex-col justify-center gap-3 sm:flex-row">
+          {/* Only useful when the link itself is fine */}
+          {canRetry && (
+            <form action={validation}>
+              <input type="hidden" name="url" value={url} />
+              <Button
+                variant="primary"
+                type="submit"
+                className="h-12 px-6 max-sm:w-full"
+              >
+                <RotateCcwIcon size={18} />
+                Try again
+              </Button>
+            </form>
+          )}
 
-        <p className="mt-3 max-w-[440px] text-lg text-muted text-pretty">
-          Check the link and try again.
-        </p>
-
-        <UrlChip url={url} className="mt-5" />
-
-        <div className="mt-8 w-full rounded-2xl border border-line bg-surface px-6 py-5 text-left">
-          <h2 className="font-mono text-xs font-medium tracking-[0.08em] text-muted uppercase">
-            Things to check
-          </h2>
-          <ul className="mt-3 flex flex-col gap-2.5 text-base text-fg">
-            {thingsToCheck.map((item, index) => (
-              <li key={item} className="flex gap-3">
-                <span className="font-mono text-muted">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          {/* TODO(saya): run the capture again with the same link */}
-          <form action={validation}>
-            <input type="hidden" name="url" value={url} />
-            <Button variant="primary" type="submit">
-              <RotateCcwIcon size={18} />
-              Try again
-            </Button>
-          </form>
-
-          {/* TODO(saya): go back to Home with an empty link field */}
-          <a
-            className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg border text-base leading-none font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
-            border-line-strong bg-line px-4 text-fg hover:bg-line-strong"
-            href="/"
+          {/* The main button when it is the only one */}
+          <Button
+            variant={canRetry ? "secondary" : "primary"}
+            className="h-12 px-6"
+            onClick={() => window.location.reload()}
           >
             Use another link
-          </a>
+          </Button>
         </div>
+
+        {/* Closed by default, so it doesn't compete with the message. <details> needs no JavaScript */}
+        <details className="group mt-10 w-full max-w-[440px] text-base text-muted">
+          <summary className="mx-auto flex h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-line-strong px-5 leading-none font-medium text-fg hover:bg-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+            Things to check
+            {/* Points down when closed, up when open */}
+            <ChevronDownIcon
+              size={18}
+              className="text-muted transition-transform group-open:rotate-180"
+            />
+          </summary>
+          <ul className="mt-5 flex flex-col gap-2.5 text-center text-balance">
+            {thingsToCheck.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </details>
       </section>
     </main>
   );

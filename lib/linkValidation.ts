@@ -4,12 +4,22 @@ import { ActionResult } from "@/app/action";
 
 export async function linkValidation(input: string): Promise<ActionResult> {
 
+  if (!input) {
+    return {
+      link: input,
+      invalid: "initial",
+      errorMessage: 'Please enter a URL.',
+    };
+  }
+
+
   const isValid = await isValidUrl(input);
+
   if (!isValid) {
     return {
       link: input,
       invalid: "invalid_url",
-      errorMessage: 'Invalid link format. Use a full address that starts with https://, for example https://your-site.com.',
+      errorMessage: 'Invalid link format.',
     };
   }
 

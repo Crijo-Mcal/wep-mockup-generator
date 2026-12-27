@@ -43,8 +43,15 @@ export default function HomeScreen() {
     return <LoadingScreen url={loadingUrl} />;
   }
 
-  if (state.invalid === "capture_failed") {
-    return <ErrorScreen url={loadingUrl} validation={validation} />;
+  if (state.invalid === "capture_failed" || state.invalid === "invalid_url") {
+    return (
+      <ErrorScreen
+        url={loadingUrl}
+        validation={validation}
+        type={state.invalid}
+        errorMessage={state.errorMessage}
+      />
+    );
   }
 
   return (

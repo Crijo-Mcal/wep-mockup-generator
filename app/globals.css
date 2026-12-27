@@ -17,6 +17,7 @@
   --fg: #ecedee;
   --accent: #ff5a1f;
   --accent-hover: #ff7a45;
+  --danger: #ff5c66; /* not in the design handoff: error messages */
   --surface: #121418;
   --line: #1e2127;
   --line-strong: #2e333b;
@@ -43,6 +44,7 @@
   --color-fg: var(--fg);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-danger: var(--danger);
   --color-surface: var(--surface);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);

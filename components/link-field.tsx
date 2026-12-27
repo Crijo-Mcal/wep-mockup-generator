@@ -18,14 +18,17 @@ export function LinkField({
   pending,
   setLoadingUrl,
 }: LinkFieldProps) {
-  // The box border: accent when invalid, line-strong otherwise.
+  // A message from the action (for example: the field is empty) turns the field orange.
+  const hasError = Boolean(state.errorMessage);
+
+  // The box border: accent when there is an error, line-strong otherwise.
   // Each box only draws its border at its own screen size (see the note above).
   const outerBorder =
-    state.invalid === "invalid_url"
+    hasError
       ? "sm:border-accent"
       : "sm:border-line-strong";
   const innerBorder =
-    state.invalid === "invalid_url" ? "border-accent" : "border-line-strong";
+    hasError ? "border-accent" : "border-line-strong";
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     const formData = new FormData(event.currentTarget);
@@ -61,9 +64,9 @@ export function LinkField({
             disabled={pending}
             spellCheck={false}
             placeholder="https://your-site.vercel.app"
-            aria-invalid={state.invalid === "invalid_url" || undefined}
+            aria-invalid={hasError || undefined}
             aria-describedby={
-              state.invalid === "invalid_url" ? "url-error" : undefined
+              hasError ? "url-error" : undefined
             }
             className="h-full min-w-0 flex-1 bg-transparent font-mono text-base text-fg outline-none placeholder:text-muted"
           />
@@ -80,7 +83,7 @@ export function LinkField({
         </Button>
       </div>
 
-      {state.invalid === "invalid_url" && (
+      {hasError && (
         <p
           id="url-error"
           role="alert"

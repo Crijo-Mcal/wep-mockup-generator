@@ -23,7 +23,7 @@ export async function controller(prevState: ActionResult, formData: FormData): P
 
   const validationResult = await linkValidation(inputTrimmed);
 
-  if (validationResult.invalid === "invalid_url") {
+  if (validationResult.invalid === "invalid_url" || validationResult.invalid === "initial") {
     return validationResult;
   }
 

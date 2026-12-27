@@ -97,14 +97,16 @@ Sisa dari Milestone 6 (keputusan saya, 2026-12-26):
 Sisa dari Milestone 4:
 
 - [x] Tombol "Cancel" di layar Loading: kembali ke Home dengan memuat ulang halaman. Proses di server dibiarkan selesai sendiri **(saya)**
-- [ ] ESLint `no-html-link-for-pages` di `components/error-screen.tsx` ("Use another link"). Jangan langsung diganti `<Link>`: `<a>` memuat ulang halaman sehingga state error hilang. Selesai sendiri kalau `ErrorScreen` jadi dihapus **(saya)**
+- [x] ESLint `no-html-link-for-pages`: "Use another link" di `components/error-screen.tsx` jadi `Button` yang memuat ulang halaman. Bukan `<Link>`, karena layar error sudah berada di `/` **(saya)**
 - [ ] Bedakan "link salah" dari "gangguan di server" **(saya)**. Sekarang, kalau internet server mati, `dns.lookup` gagal, `catch` di `isValidUrl` (`lib/linkValidation.ts`) mengembalikan `false`, dan pengguna melihat "Invalid link format" padahal link-nya benar. Perlu status baru di `ActionResult` (misalnya `server_error`) dengan pesan sendiri, bukan `invalid_url`. Perhatikan: kode error DNS untuk "internet mati" dan "domain tidak ada" bisa sama (`ENOTFOUND`), jadi perlu cara membedakannya. Teks pesan belum ada di desain.
 - [ ] Keamanan: tangkal redirect ke alamat internal dan DNS rebinding saat Playwright membuka halaman. **Wajib selesai sebelum aplikasi online** **(saya)**
 - [ ] Rate limit per IP di `app/action.ts`, dicek sebelum Playwright dibuka (saran: 3 kali per menit), supaya Create dan Cancel berulang tidak membebani server. Kalau kena batas, tampilkan pesan "tunggu sebentar" di Home dekat kolom link (status baru di `ActionResult`, misalnya `rate_limited`; teks Inggrisnya belum ada di desain). **Wajib selesai sebelum aplikasi online** **(saya)**
 
 Penanganan error (keputusan saya, 2026-12-26):
 
-- [ ] Link gagal dibuka (`capture_failed`): pesannya tampil di Home dekat kolom link, seperti link tidak valid. Menggantikan layar `ErrorScreen` **(saya)**
+- [x] `ErrorScreen` punya dua gaya lewat prop `type` (`invalid_url` atau `capture_failed`) dan prop `errorMessage` **(Claude)**
+- [x] Sambungkan `ErrorScreen` untuk `invalid_url` dan `capture_failed` di `app/page.tsx`: kirim `type` dan `errorMessage` dari `state` **(saya)**
+- [x] Input kosong: tetap di Home dengan pesan di bawah kolom link (status `initial` dengan `errorMessage`), bukan layar error. Pengecekan **(saya)**, tampilan pesan **(Claude)**
 - [x] `app/not-found.tsx`: halaman 404 dengan gaya aplikasi. Teksnya dibuat Claude karena tidak ada di desain **(Claude)**
 - [x] `app/error.tsx`: jaring pengaman untuk crash tak terduga (seperti halaman 500). Tampilan **(Claude)**; `"use client"` dan `retry` **(saya)**
 
@@ -117,6 +119,7 @@ Perubahan tampilan yang saya minta mengalahkan isi `design-handoff/`. Catat di s
 | Tanggal | Perubahan | Alasan |
 |---|---|---|
 | 2026-12-26 | Tombol "Cancel" di layar Loading memakai gaya primary (oranye) dan lebih besar (tinggi 48), bukan ghost (teks saja). | Permintaan saya: tombolnya tidak jelas terlihat. |
+| 2026-12-27 | Layar Error dipakai untuk link tidak valid dan situs gagal dibuka, dengan fokus ke judul besar dan pesan error berwarna merah (token baru `--danger` #ff5c66). Link di bawahnya berupa teks biasa. Tanpa ikon, kartu, dan label jenis error. "Things to check" berupa tombol dengan panah, tertutup dulu (`<details>`). "Try again" hanya muncul kalau situs gagal dibuka. Menggantikan layar artboard 03. | Permintaan saya: fokus user tidak boleh terbagi. |
 | 2026-12-26 | Halaman crash baru (`app/error.tsx`): "Something went wrong", tombol "Try again" dan "Back to home", mengikuti gaya layar Error. | Keputusan saya: crash tak terduga perlu halaman sendiri, dan desain tidak punya. |
 | 2026-12-26 | Halaman 404 baru (`app/not-found.tsx`): "Page not found" dan tombol "Back to home", mengikuti gaya layar Error. | Keputusan saya: 404 bawaan Next.js terlalu polos. |
 | 2026-12-26 | Latar mockup (`Stage`) gelap dengan cahaya oranye di kanan atas dan kiri bawah (daftar `backgrounds` di `components/stage.tsx`), bukan abu-abu terang `#DFE2E5`. Pilihan sementara. | Permintaan saya: latar polos kurang menarik. |

@@ -39,7 +39,7 @@ export async function desktopScreenshot(link: string, devices: Devices[]): Promi
         return {
             link: link,
             invalid: "capture_failed",
-            errorMessage: 'Failed to take a screenshot. Please check the URL and try again.',
+            errorMessage: 'Failed to take a screenshot',
         };
     } finally {
         await browser.close();

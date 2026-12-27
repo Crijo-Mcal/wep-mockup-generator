@@ -117,3 +117,12 @@ export function CheckIcon(props: IconProps) {
     </IconBase>
   );
 }
+
+/** "Things to check" on the Error screen (18). Not part of the design handoff */
+export function ChevronDownIcon(props: IconProps) {
+  return (
+    <IconBase strokeWidth={2} {...props}>
+      <path d="m6 9 6 6 6-6" />
+    </IconBase>
+  );
+}

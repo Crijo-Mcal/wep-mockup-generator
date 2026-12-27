@@ -50,7 +50,6 @@ async function isValidUrl(url: string): Promise<IsValidUrlProp> {
 
 
   try {
-    throw new Error("test");
 
     const urlObj = new URL(url);
 

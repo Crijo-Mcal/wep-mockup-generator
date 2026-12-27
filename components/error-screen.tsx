@@ -1,19 +1,20 @@
 import {Button} from "@/components/button";
 import {ChevronDownIcon, GlobeIcon, RotateCcwIcon} from "@/components/icons";
 
-// The Error screen. One layout for both kinds of errors:
-// - "validation": the link itself is wrong, so trying the same link again won't help
-// - "capture":    the link is fine, but the site could not be opened
+// The Error screen. One layout for every kind of error:
+// - "invalid_url":    the link itself is wrong, so trying the same link again won't help
+// - "capture_failed": the link is fine, but the site could not be opened
+// - "server_error":   the problem is on our side, so the link may be fine
 // The title and the message are the focus. Everything else stays small and quiet.
 
-export type ErrorType = "capture_failed" | "invalid_url";
+export type ErrorType = "capture_failed" | "invalid_url" | "server_error";
 
 type ErrorContent = {
   title: string;
   thingsToCheck: string[];
 };
 
-// Everything that differs between the two errors lives here.
+// Everything that differs between the errors lives here.
 // Record: every ErrorType must have an entry, so a missing one is a type error.
 const errorContent: Record<ErrorType, ErrorContent> = {
   invalid_url: {
@@ -30,6 +31,13 @@ const errorContent: Record<ErrorType, ErrorContent> = {
       "The address has a typo, or the site isn't deployed yet.",
       "The site is down or needs a login to open.",
       "The site's server blocks automated access.",
+    ],
+  },
+  server_error: {
+    title: "Something went wrong on our side",
+    thingsToCheck: [
+      "Your link is probably fine, so you don't need to change it.",
+      "Wait a minute, then try again.",
     ],
   },
 };
@@ -51,7 +59,7 @@ export function ErrorScreen({
   validation,
 }: ErrorScreenProps) {
   const {title, thingsToCheck} = errorContent[type];
-  const canRetry = type === "capture_failed";
+  const canRetry = type !== "invalid_url";
 
   return (
     <main className="flex-1 px-6 py-24 sm:py-32">

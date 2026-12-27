@@ -4,10 +4,11 @@ import { linkValidation } from "@/lib/linkValidation";
 import { desktopScreenshot } from "@/lib/playwright";
 
 export type Devices = "desktop" | "mobile" | "tablet";
+export type Invalide = "initial" | "success" | "invalid_url" | "capture_failed" | "server_error";
 
 export type ActionResult = {
   link?: string;
-  invalid: "initial" | "success" | "invalid_url" | "capture_failed";
+  invalid: Invalide;
   errorMessage?: string;
   devices?: Devices[];
   images?: {
@@ -23,7 +24,7 @@ export async function controller(prevState: ActionResult, formData: FormData): P
 
   const validationResult = await linkValidation(inputTrimmed);
 
-  if (validationResult.invalid === "invalid_url" || validationResult.invalid === "initial") {
+  if (validationResult.invalid !== "success") {
     return validationResult;
   }
 

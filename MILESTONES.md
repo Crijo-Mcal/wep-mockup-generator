@@ -98,13 +98,13 @@ Sisa dari Milestone 4:
 
 - [x] Tombol "Cancel" di layar Loading: kembali ke Home dengan memuat ulang halaman. Proses di server dibiarkan selesai sendiri **(saya)**
 - [x] ESLint `no-html-link-for-pages`: "Use another link" di `components/error-screen.tsx` jadi `Button` yang memuat ulang halaman. Bukan `<Link>`, karena layar error sudah berada di `/` **(saya)**
-- [ ] Bedakan "link salah" dari "gangguan di server" **(saya)**. Sekarang, kalau internet server mati, `dns.lookup` gagal, `catch` di `isValidUrl` (`lib/linkValidation.ts`) mengembalikan `false`, dan pengguna melihat "Invalid link format" padahal link-nya benar. Perlu status baru di `ActionResult` (misalnya `server_error`) dengan pesan sendiri, bukan `invalid_url`. Perhatikan: kode error DNS untuk "internet mati" dan "domain tidak ada" bisa sama (`ENOTFOUND`), jadi perlu cara membedakannya. Teks pesan belum ada di desain.
+- [x] Bedakan "link salah" dari "gangguan di server" **(saya)**, tampilannya **(Claude)**. `catch` di `isValidUrl` membaca `error.code`: `ERR_INVALID_URL` dan `ENOTFOUND` jadi `invalid_url`, selain itu `server_error`. Hanya `success` yang lanjut ke Playwright. Catatan: internet server yang mati total juga bisa memberi `ENOTFOUND`; dibiarkan, karena saat itu pengguna juga tidak bisa membuka aplikasi.
 - [ ] Keamanan: tangkal redirect ke alamat internal dan DNS rebinding saat Playwright membuka halaman. **Wajib selesai sebelum aplikasi online** **(saya)**
 - [ ] Rate limit per IP di `app/action.ts`, dicek sebelum Playwright dibuka (saran: 3 kali per menit), supaya Create dan Cancel berulang tidak membebani server. Kalau kena batas, tampilkan pesan "tunggu sebentar" di Home dekat kolom link (status baru di `ActionResult`, misalnya `rate_limited`; teks Inggrisnya belum ada di desain). **Wajib selesai sebelum aplikasi online** **(saya)**
 
 Penanganan error (keputusan saya, 2026-12-26):
 
-- [x] `ErrorScreen` punya dua gaya lewat prop `type` (`invalid_url` atau `capture_failed`) dan prop `errorMessage` **(Claude)**
+- [x] `ErrorScreen` punya tiga isi lewat prop `type` (`invalid_url`, `capture_failed`, `server_error`) dan prop `errorMessage` **(Claude)**
 - [x] Sambungkan `ErrorScreen` untuk `invalid_url` dan `capture_failed` di `app/page.tsx`: kirim `type` dan `errorMessage` dari `state` **(saya)**
 - [x] Input kosong: tetap di Home dengan pesan di bawah kolom link (status `initial` dengan `errorMessage`), bukan layar error. Pengecekan **(saya)**, tampilan pesan **(Claude)**
 - [x] `app/not-found.tsx`: halaman 404 dengan gaya aplikasi. Teksnya dibuat Claude karena tidak ada di desain **(Claude)**

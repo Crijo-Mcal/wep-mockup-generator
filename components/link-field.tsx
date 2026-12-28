@@ -54,6 +54,7 @@ export function LinkField({
         >
           <LinkIcon size={20} className="shrink-0 text-muted" />
 
+          {/* 16px on touch screens, because iPhone browsers zoom in on smaller inputs. 14px with a mouse. */}
           <input
             name="url"
             id="url"
@@ -68,7 +69,7 @@ export function LinkField({
             aria-describedby={
               hasError ? "url-error" : undefined
             }
-            className="h-full min-w-0 flex-1 bg-transparent font-mono text-base text-fg outline-none placeholder:text-muted"
+            className="h-full min-w-0 flex-1 bg-transparent font-mono text-md text-fg outline-none pointer-fine:text-base placeholder:text-muted"
           />
         </div>
 

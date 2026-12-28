@@ -96,8 +96,6 @@
 @theme {
   /* Progress bar: a 35% wide accent segment sliding left to right */
   --animate-progress: progress-slide 1.4s ease-in-out infinite;
-  /* Skeleton blocks: a gradient sliding across */
-  --animate-shimmer: shimmer 1.6s linear infinite;
 
   @keyframes progress-slide {
     from {
@@ -107,22 +105,6 @@
       transform: translateX(300%);
     }
   }
-
-  @keyframes shimmer {
-    from {
-      background-position: 200% 0;
-    }
-    to {
-      background-position: -200% 0;
-    }
-  }
-}
-
-/* A shimmering skeleton block: use as className="skeleton" */
-@utility skeleton {
-  background-image: linear-gradient(90deg, #181b20 0%, #232830 50%, #181b20 100%);
-  background-size: 200% 100%;
-  animation: var(--animate-shimmer);
 }
 
 /* Stand-in page drawn with gradients, shown in a device until a real screenshot
@@ -236,6 +218,12 @@
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  /* FadeIn is animated by Motion, not by CSS, so it is switched off here */
+  .fade-in {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

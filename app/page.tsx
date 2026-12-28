@@ -1,6 +1,7 @@
 "use client";
 
 import {ExampleResults} from "@/components/example-results";
+import {FadeIn} from "@/components/fade-in";
 import {LinkField} from "@/components/link-field";
 import {useActionState, useState} from "react";
 import {controller} from "@/app/action";
@@ -54,6 +55,9 @@ export default function HomeScreen() {
     );
   }
 
+  // Back on Home with a message: show everything right away, without the intro again
+  const animated = !state.errorMessage;
+
   return (
     <>
       <div className="relative flex-1 overflow-hidden">
@@ -66,23 +70,35 @@ export default function HomeScreen() {
         <main className="relative mx-auto w-full max-w-[1184px] px-4 pb-30 sm:px-8">
           <section className="flex flex-col items-center pt-28 text-center">
             {/* Hero headline: 72/72 from sm up, 44/46 on small screens (README recommendation) */}
-            <h1 className="font-display text-4xl font-bold tracking-[-0.045em] text-balance sm:text-6xl">
-              From link to mockup.
-            </h1>
-            <p className="mt-7 max-w-[520px] text-lg text-pretty text-muted">
-              Paste a deployed project link and download device mockups of it as
-              PNG.
-            </p>
+            <FadeIn animated={animated}>
+              <h1 className="font-display text-4xl font-bold tracking-[-0.045em] text-balance sm:text-6xl">
+                From link to mockup.
+              </h1>
+            </FadeIn>
+            <FadeIn animated={animated} delay={0.08}>
+              <p className="mt-7 max-w-[520px] text-lg text-pretty text-muted">
+                Paste a deployed project link and download device mockups of it
+                as PNG.
+              </p>
+            </FadeIn>
 
-            <LinkField
-              state={state}
-              validation={validation}
-              pending={pending}
-              setLoadingUrl={setLoadingUrl}
-            />
+            <FadeIn
+              animated={animated}
+              delay={0.16}
+              className="flex w-full justify-center"
+            >
+              <LinkField
+                state={state}
+                validation={validation}
+                pending={pending}
+                setLoadingUrl={setLoadingUrl}
+              />
+            </FadeIn>
           </section>
 
-          <ExampleResults />
+          <FadeIn animated={animated} delay={0.24}>
+            <ExampleResults />
+          </FadeIn>
         </main>
       </div>
     </>

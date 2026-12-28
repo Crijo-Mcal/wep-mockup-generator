@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "html-to-image": "^2.3.3",
+    "motion": "^15.0.3",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"

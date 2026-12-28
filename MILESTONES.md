@@ -83,8 +83,8 @@ Catatan untuk Milestone 6:
 
 ## 7. Pemolesan
 
-- [ ] Periksa tampilan di lebar 390, 640, dan 1280 **(Claude)**
-- [ ] Periksa aksesibilitas (README desain bagian 10) **(Claude)**
+- [x] Periksa tampilan di lebar 390, 640, dan 1280. Dicek saya sendiri, 2026-12-28 **(saya)**
+- [x] Periksa aksesibilitas (README desain bagian 10) **(Claude)**. Home, Loading, Error, Results, dan 404 diperiksa dengan axe di lebar 390 dan 1280 (2026-12-28): tidak ada pelanggaran
 - [ ] Rapikan tampilan sesuai perbaikan desain **(Claude)**
 - [x] Sambungkan status loading dan error ke layar **(saya)**. Sudah di `app/page.tsx` sejak Milestone 4.
 - [x] Hapus rute pratinjau sementara **(saya)**. Sudah terhapus, `app/preview` tidak ada lagi.
@@ -121,6 +121,8 @@ Perubahan tampilan yang saya minta mengalahkan isi `design-handoff/`. Catat di s
 
 | Tanggal | Perubahan | Alasan |
 |---|---|---|
+| 2026-12-28 | Kartu skeleton di layar Loading dihapus, beserta komponen `SkeletonCard` dan CSS-nya. | Keputusan saya: layar Loading jadi pendek dan isinya langsung terlihat di HP. |
+| 2026-12-28 | Animasi muncul halus (`components/fade-in.tsx`, library `motion`): isi layar naik 12px sambil muncul, 0,6 detik dengan ease-in, sekali saja. Home dan kartu di Results muncul bergantian. Tidak dipakai di `app/error.tsx`. | Permintaan saya: animasi yang tidak berlebihan, dengan Framer Motion. Pengecualian dari aturan library di CLAUDE.md. |
 | 2026-12-28 | Gambar contoh di Home diganti hasil asli aplikasi dari crijolise.com (`.webp`, latar gelap), urutannya Desktop, Tablet, Phone. Gambar Template 1 berbentuk 16:10, bukan 2,1:1. | Supaya sama dengan hasil di `/results`. |
 | 2026-12-28 | Teks input link 16px di layar sentuh, tetap 14px dengan mouse. | Browser di iPhone memperbesar halaman otomatis kalau teks input di bawah 16px. |
 | 2026-12-28 | Toolbar yang menempel di Results versi HP tidak dibuat. | Keputusan saya: pilihan latar sudah ada di bawah link. |

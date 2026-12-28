@@ -1,31 +1,31 @@
 import Image from "next/image";
 
 // "Example results" block on Home (design README section 6, artboard 01-home).
-// Shows what the four templates look like: one wide stage for Template 1,
-// then a grid of three stages for Templates 2 to 4.
+// Shows what the four templates look like: a large picture for Template 1,
+// then a grid of three for Templates 2 to 4.
 //
-// The pictures are static example images in public/examples/ (made in Claude Design).
-// Each image has the same aspect ratio as its stage (2.1:1 and 16:10), so `fill`
-// covers the stage without cropping anything important.
+// The pictures in public/examples/ are real results of this app, made from crijolise.com
+// with the dark background. To refresh them, download the four PNGs again from /results.
+// Each image has the same aspect ratio as its box (16:10), so `fill` crops nothing.
 
 const smallExamples = [
   {
     number: "02",
-    title: "Phone",
-    src: "/examples/template-2-phone.png",
-    alt: "Example of Template 2: a website shown in a phone frame",
+    title: "Desktop",
+    src: "/examples/template-2-desktop.webp",
+    alt: "Example of Template 2: a website shown on a laptop",
   },
   {
     number: "03",
-    title: "Desktop",
-    src: "/examples/template-3-desktop.png",
-    alt: "Example of Template 3: a website shown in a desktop browser frame",
+    title: "Tablet",
+    src: "/examples/template-3-tablet.webp",
+    alt: "Example of Template 3: a website shown on a tablet",
   },
   {
     number: "04",
-    title: "Monitor",
-    src: "/examples/template-4-monitor.png",
-    alt: "Example of Template 4: a website shown on a monitor with a stand",
+    title: "Phone",
+    src: "/examples/template-4-phone.webp",
+    alt: "Example of Template 4: a website shown on a phone",
   },
 ];
 
@@ -48,11 +48,11 @@ export function ExampleResults() {
         <span className="font-mono text-xs text-muted">Each one downloads as PNG</span>
       </div>
 
-      {/* Template 1: wide stage, 2.1:1 */}
-      <div className="relative aspect-[2.1/1] overflow-hidden rounded-2xl bg-stage">
+      {/* Template 1: the large one */}
+      <div className="relative aspect-16/10 overflow-hidden rounded-2xl bg-surface">
         <Image
-          src="/examples/template-1-desktop-tablet-phone.png"
-          alt="Example of Template 1: a website shown on a desktop browser, a tablet and a phone"
+          src="/examples/template-1-desktop-tablet-phone.webp"
+          alt="Example of Template 1: a website shown on a laptop, a tablet and a phone"
           fill
           sizes="(min-width: 1024px) 960px, 100vw"
           // Visible right away on Home, so do not wait for lazy loading
@@ -66,7 +66,7 @@ export function ExampleResults() {
       <ul className="mt-12 grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-x-6 gap-y-8">
         {smallExamples.map((example) => (
           <li key={example.number}>
-            <div className="relative aspect-16/10 overflow-hidden rounded-2xl bg-stage">
+            <div className="relative aspect-16/10 overflow-hidden rounded-2xl bg-surface">
               <Image
                 src={example.src}
                 alt={example.alt}

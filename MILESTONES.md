@@ -91,8 +91,8 @@ Catatan untuk Milestone 6:
 
 Sisa dari Milestone 6 (keputusan saya, 2026-12-26):
 
-- [ ] Gambar contoh di Home (`public/examples/`, `components/example-results.tsx`) masih memakai bingkai, urutan, dan latar lama; samakan dengan hasil aplikasi sekarang **(Claude)**
-- [ ] Toolbar yang menempel di layar HP: putuskan masih perlu atau tidak, karena pilihan latar sudah ada di bawah link **(saya memutuskan, Claude membuat tampilannya)**
+- [x] Gambar contoh di Home (`public/examples/`, `components/example-results.tsx`) sekarang hasil asli aplikasi dari crijolise.com, latar gelap **(Claude)**
+- [x] Toolbar yang menempel di layar HP: tidak dibuat (keputusan saya, 2026-12-28), karena pilihan latar sudah ada di bawah link
 
 Sisa dari Milestone 4:
 
@@ -100,7 +100,6 @@ Sisa dari Milestone 4:
 - [x] ESLint `no-html-link-for-pages`: "Use another link" di `components/error-screen.tsx` jadi `Button` yang memuat ulang halaman. Bukan `<Link>`, karena layar error sudah berada di `/` **(saya)**
 - [x] Bedakan "link salah" dari "gangguan di server" **(saya)**, tampilannya **(Claude)**. `catch` di `isValidUrl` membaca `error.code`: `ERR_INVALID_URL` dan `ENOTFOUND` jadi `invalid_url`, selain itu `server_error`. Hanya `success` yang lanjut ke Playwright. Catatan: internet server yang mati total juga bisa memberi `ENOTFOUND`; dibiarkan, karena saat itu pengguna juga tidak bisa membuka aplikasi.
 - [ ] Keamanan: tangkal redirect ke alamat internal dan DNS rebinding saat Playwright membuka halaman. **Wajib selesai sebelum aplikasi online** **(saya)**
-- [ ] Rate limit per IP di `app/action.ts`, dicek sebelum Playwright dibuka (saran: 3 kali per menit), supaya Create dan Cancel berulang tidak membebani server. Kalau kena batas, tampilkan pesan "tunggu sebentar" di Home dekat kolom link (status baru di `ActionResult`, misalnya `rate_limited`; teks Inggrisnya belum ada di desain). **Wajib selesai sebelum aplikasi online** **(saya)**
 
 Penanganan error (keputusan saya, 2026-12-26):
 
@@ -110,6 +109,10 @@ Penanganan error (keputusan saya, 2026-12-26):
 - [x] `app/not-found.tsx`: halaman 404 dengan gaya aplikasi. Teksnya dibuat Claude karena tidak ada di desain **(Claude)**
 - [x] `app/error.tsx`: jaring pengaman untuk crash tak terduga (seperti halaman 500). Tampilan **(Claude)**; `"use client"` dan `retry` **(saya)**
 
+## Setelah versi pertama
+
+- [ ] Rate limit per IP di `app/action.ts`, dicek sebelum Playwright dibuka (saran: 3 kali per menit), dengan Redis lewat `@upstash/ratelimit`. Kalau kena batas, tampilkan pesan "tunggu sebentar" di Home dekat kolom link (status baru, misalnya `rate_limited`). Ditunda dari Milestone 7 (keputusan saya, 2026-12-27), karena butuh banyak waktu. **Tetap wajib selesai sebelum aplikasi online** **(saya)**
+
 ---
 
 ## Catatan perubahan desain
@@ -118,6 +121,9 @@ Perubahan tampilan yang saya minta mengalahkan isi `design-handoff/`. Catat di s
 
 | Tanggal | Perubahan | Alasan |
 |---|---|---|
+| 2026-12-28 | Gambar contoh di Home diganti hasil asli aplikasi dari crijolise.com (`.webp`, latar gelap), urutannya Desktop, Tablet, Phone. Gambar Template 1 berbentuk 16:10, bukan 2,1:1. | Supaya sama dengan hasil di `/results`. |
+| 2026-12-28 | Teks input link 16px di layar sentuh, tetap 14px dengan mouse. | Browser di iPhone memperbesar halaman otomatis kalau teks input di bawah 16px. |
+| 2026-12-28 | Toolbar yang menempel di Results versi HP tidak dibuat. | Keputusan saya: pilihan latar sudah ada di bawah link. |
 | 2026-12-26 | Tombol "Cancel" di layar Loading memakai gaya primary (oranye) dan lebih besar (tinggi 48), bukan ghost (teks saja). | Permintaan saya: tombolnya tidak jelas terlihat. |
 | 2026-12-27 | Layar Error dipakai untuk link tidak valid dan situs gagal dibuka, dengan fokus ke judul besar dan pesan error berwarna merah (token baru `--danger` #ff5c66). Link di bawahnya berupa teks biasa. Tanpa ikon, kartu, dan label jenis error. "Things to check" berupa tombol dengan panah, tertutup dulu (`<details>`). "Try again" hanya muncul kalau situs gagal dibuka. Menggantikan layar artboard 03. | Permintaan saya: fokus user tidak boleh terbagi. |
 | 2026-12-26 | Halaman crash baru (`app/error.tsx`): "Something went wrong", tombol "Try again" dan "Back to home", mengikuti gaya layar Error. | Keputusan saya: crash tak terduga perlu halaman sendiri, dan desain tidak punya. |

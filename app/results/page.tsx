@@ -1,18 +1,19 @@
 "use client";
 
 import {BackgroundPicker} from "@/components/background-picker";
+import {ButtonLink} from "@/components/button";
 import {type BackgroundName} from "@/components/stage";
 import {FadeIn} from "@/components/fade-in";
 import {LaptopFrame} from "@/components/laptop-frame";
 import {MobileFrame} from "@/components/mobile-frame";
 import {RotateCcwIcon} from "@/components/icons";
 import {ResultCard} from "@/components/result-card";
+import {Screenshot} from "@/components/screenshot";
 import {UrlChip} from "@/components/url-chip";
 import {useResults} from "@/components/result";
 import {TabletFrame} from "@/components/tablet-frame";
 import {useRouter} from "next/navigation";
 import {useEffect, useState} from "react";
-import Link from "next/link";
 
 // The Results page: /results
 // (design README section 6, artboards 05-results-desktop and 06-results-mobile).
@@ -50,15 +51,11 @@ export default function ResultsPage() {
           />
         </div>
 
-        <Link
-          href="/"
-          aria-label="Use a new link"
-          className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-line-strong bg-line px-4 text-base leading-none font-semibold text-fg hover:bg-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
+        <ButtonLink href="/" variant="secondary" aria-label="Use a new link">
           <RotateCcwIcon size={18} />
           <span className="sm:hidden">New link</span>
           <span className="max-sm:hidden">Use a new link</span>
-        </Link>
+        </ButtonLink>
       </div>
 
       {/* Two columns on desktop, one on small screens */}
@@ -73,29 +70,17 @@ export default function ResultsPage() {
                 Later devices are drawn on top of earlier ones. */}
             <div className="absolute top-[13%] left-[4%] w-[72%] sm:top-[10%] sm:left-[4%] sm:w-[70%]">
               <LaptopFrame url={url}>
-                <img
-                  src={`data:image/png;base64,${desktop?.imageBase64}`}
-                  alt={`Desktop screenshot of ${url}`}
-                  className="size-full object-cover object-top"
-                />
+                <Screenshot image={desktop} url={url} />
               </LaptopFrame>
             </div>
             <div className="absolute bottom-[8%] left-[62%] w-[20.5%] sm:left-[63%] sm:w-[19.5%]">
               <TabletFrame url={url}>
-                <img
-                  src={`data:image/png;base64,${tablet?.imageBase64}`}
-                  alt={`Tablet screenshot of ${url}`}
-                  className="size-full object-cover object-top"
-                />
+                <Screenshot image={tablet} url={url} />
               </TabletFrame>
             </div>
             <div className="absolute bottom-[8%] left-[85.5%] w-[11%]">
               <MobileFrame url={url}>
-                <img
-                  src={`data:image/png;base64,${mobile?.imageBase64}`}
-                  alt={`Mobile screenshot of ${url}`}
-                  className="size-full object-cover object-top"
-                />
+                <Screenshot image={mobile} url={url} />
               </MobileFrame>
             </div>
           </ResultCard>
@@ -110,11 +95,7 @@ export default function ResultsPage() {
             {/* Not in the design: a laptop, centered on the stage */}
             <div className="absolute top-[19%] left-[8%] w-[84%] sm:top-[15%] sm:left-[11%] sm:w-[78%]">
               <LaptopFrame url={url}>
-                <img
-                  src={`data:image/png;base64,${desktop?.imageBase64}`}
-                  alt={`Desktop screenshot of ${url}`}
-                  className="size-full object-cover object-top"
-                />
+                <Screenshot image={desktop} url={url} />
               </LaptopFrame>
             </div>
           </ResultCard>
@@ -130,11 +111,7 @@ export default function ResultsPage() {
                 is small enough to keep the whole frame inside the stage. */}
             <div className="absolute top-[8%] left-[27.5%] w-[45%] sm:top-[7.5%] sm:left-[31%] sm:w-[38%]">
               <TabletFrame url={url}>
-                <img
-                  src={`data:image/png;base64,${tablet?.imageBase64}`}
-                  alt={`Tablet screenshot of ${url}`}
-                  className="size-full object-cover object-top"
-                />
+                <Screenshot image={tablet} url={url} />
               </TabletFrame>
             </div>
           </ResultCard>
@@ -149,11 +126,7 @@ export default function ResultsPage() {
             {/* Placement on the stage (README section 7): left, top, width */}
             <div className="absolute top-[13%] left-[39%] w-[22%] sm:top-[10%] sm:left-[38%] sm:w-[24%]">
               <MobileFrame url={url}>
-                <img
-                  src={`data:image/png;base64,${mobile?.imageBase64}`}
-                  alt={`Mobile screenshot of ${url}`}
-                  className="size-full object-cover object-top"
-                />
+                <Screenshot image={mobile} url={url} />
               </MobileFrame>
             </div>
           </ResultCard>

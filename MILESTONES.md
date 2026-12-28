@@ -85,7 +85,7 @@ Catatan untuk Milestone 6:
 
 - [x] Periksa tampilan di lebar 390, 640, dan 1280. Dicek saya sendiri, 2026-12-28 **(saya)**
 - [x] Periksa aksesibilitas (README desain bagian 10) **(Claude)**. Home, Loading, Error, Results, dan 404 diperiksa dengan axe di lebar 390 dan 1280 (2026-12-28): tidak ada pelanggaran
-- [ ] Rapikan tampilan sesuai perbaikan desain **(Claude)**
+- [x] Rapikan tampilan sesuai perbaikan desain **(Claude)**. Disetujui saya, 2026-12-28
 - [x] Sambungkan status loading dan error ke layar **(saya)**. Sudah di `app/page.tsx` sejak Milestone 4.
 - [x] Hapus rute pratinjau sementara **(saya)**. Sudah terhapus, `app/preview` tidak ada lagi.
 

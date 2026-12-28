@@ -1,4 +1,5 @@
 import type {ComponentProps} from "react";
+import Link from "next/link";
 
 // Buttons from design README section 5.
 // - primary:   the only filled accent element ("Create mockup", "Try again")
@@ -41,5 +42,24 @@ export function Button({
     >
       {children}
     </button>
+  );
+}
+
+type ButtonLinkProps = ComponentProps<typeof Link> & {
+  variant?: ButtonVariant;
+};
+
+// A link that looks like a button. Use it to go to another page;
+// use Button for everything that does something on the same page.
+export function ButtonLink({
+  variant = "primary",
+  className = "",
+  children,
+  ...props
+}: ButtonLinkProps) {
+  return (
+    <Link className={`${base} ${variants[variant]} ${className}`} {...props}>
+      {children}
+    </Link>
   );
 }

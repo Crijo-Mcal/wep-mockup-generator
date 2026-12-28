@@ -1,8 +1,7 @@
 "use client";
 
-import {Button} from "@/components/button";
+import {Button, ButtonLink} from "@/components/button";
 import {AlertTriangleIcon, RotateCcwIcon} from "@/components/icons";
-import Link from "next/link";
 
 // Next.js shows this file by itself when a page crashes unexpectedly (like a 500 page).
 // Not part of the design handoff: it follows the look of the Error screen.
@@ -38,12 +37,9 @@ export default function ErrorPage({retry}: ErrorPageProps) {
             Try again
           </Button>
 
-          <Link
-            href="/"
-            className="inline-flex h-11 items-center justify-center rounded-lg border border-line-strong bg-line px-4 text-base leading-none font-semibold whitespace-nowrap text-fg hover:bg-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
+          <ButtonLink href="/" variant="secondary">
             Back to home
-          </Link>
+          </ButtonLink>
         </div>
       </section>
     </main>

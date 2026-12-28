@@ -1,5 +1,5 @@
 import {FadeIn} from "@/components/fade-in";
-import Link from "next/link";
+import {ButtonLink} from "@/components/button";
 
 // The 404 page. Next.js shows this file by itself for any address that
 // doesn't match a page, so nothing has to link to it.
@@ -22,12 +22,9 @@ export default function NotFound() {
             This page doesn&apos;t exist. Go back home to create a mockup.
           </p>
 
-          <Link
-            href="/"
-            className="mt-8 inline-flex h-11 items-center justify-center rounded-lg bg-accent px-5 text-base leading-none font-semibold whitespace-nowrap text-canvas hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
+          <ButtonLink href="/" className="mt-8">
             Back to home
-          </Link>
+          </ButtonLink>
         </section>
       </FadeIn>
     </main>

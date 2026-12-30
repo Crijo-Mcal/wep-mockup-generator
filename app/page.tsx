@@ -5,7 +5,7 @@ import {FadeIn} from "@/components/fade-in";
 import {LinkField} from "@/components/link-field";
 import {useActionState, useState} from "react";
 import {controller} from "@/app/action";
-import {ActionResult} from "@/app/action";
+import {type ActionResult} from "@/lib/type";
 import {LoadingScreen} from "@/components/loading-screen";
 import {ErrorScreen} from "@/components/error-screen";
 import {useResults} from "@/components/result";

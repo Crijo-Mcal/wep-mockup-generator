@@ -1,9 +1,7 @@
 import { chromium } from "playwright";
-import { ActionResult } from "@/app/action";
+import { type ActionResult, type Devices } from "@/lib/type";
 import { isValidUrl, isInternalip } from "./linkValidation";
 
-
-import { Devices } from "@/app/action";
 
 const deviceSizes: Record<Devices, { width: number; height: number }> = {
     desktop: { width: 1495, height: 718 },
@@ -12,7 +10,7 @@ const deviceSizes: Record<Devices, { width: number; height: number }> = {
 };
 
 
-export async function desktopScreenshot(link: string, devices: Devices[]): Promise<ActionResult> {
+export async function takeScreenshots(link: string, devices: Devices[]): Promise<ActionResult> {
     const browser = await chromium.launch();
     const page = await browser.newPage();
     page.setDefaultTimeout(15000);

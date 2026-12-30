@@ -1,7 +1,7 @@
 "use client";
 
 import {useState, createContext, type ReactNode, useContext} from "react";
-import {ActionResult} from "@/app/action";
+import {type ActionResult} from "@/lib/type";
 
 type ResultContextType = {
   result: ActionResult | null;

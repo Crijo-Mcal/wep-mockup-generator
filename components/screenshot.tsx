@@ -1,4 +1,4 @@
-import type {ActionResult} from "@/app/action";
+import {type ActionResult} from "@/lib/type";
 
 // One website screenshot, filling the screen of a device frame.
 // Used inside LaptopFrame, TabletFrame and MobileFrame on the Results page.

@@ -1,6 +1,6 @@
 import dns from "node:dns/promises";
-import { ActionResult } from "@/app/action";
-import { type Invalide } from "@/app/action";
+import { type ActionResult, type Invalide } from "@/lib/type";
+
 
 // IPv4: cek dengan startsWith
 const privateIPv4Prefixes = [
@@ -60,7 +60,7 @@ export async function isValidUrl(url: string): Promise<IsValidUrlProp> {
     const hostName = urlObj.hostname;
     const dnsIP = await DnsResolvable(hostName);
 
-    if (internalIps.some(ip => dnsIP.some(dnsIp => dnsIp.startsWith(ip)))) {
+    if (dnsIP.some(dnsIp => isInternalip(dnsIp))) {
       return invalide_url
     }
 

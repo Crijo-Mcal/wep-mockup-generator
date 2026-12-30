@@ -1,21 +1,9 @@
 "use server";
 
 import { linkValidation } from "@/lib/linkValidation";
-import { desktopScreenshot } from "@/lib/playwright";
+import { takeScreenshots } from "@/lib/playwright";
+import { type ActionResult } from "@/lib/type";
 
-export type Devices = "desktop" | "mobile" | "tablet";
-export type Invalide = "initial" | "success" | "invalid_url" | "capture_failed" | "server_error";
-
-export type ActionResult = {
-  link?: string;
-  invalid: Invalide;
-  errorMessage?: string;
-  devices?: Devices[];
-  images?: {
-    imageBase64: string;
-    device: Devices;
-  }[];
-};
 
 
 export async function controller(formData: FormData): Promise<ActionResult> {
@@ -29,7 +17,7 @@ export async function controller(formData: FormData): Promise<ActionResult> {
   }
 
   // If the link is valid, proceed to take a screenshot using Playwright
-  const screenshotResult = await desktopScreenshot(inputTrimmed, ["desktop", "mobile", "tablet"]);
+  const screenshotResult = await takeScreenshots(inputTrimmed, ["desktop", "mobile", "tablet"]);
 
   return screenshotResult;
 }

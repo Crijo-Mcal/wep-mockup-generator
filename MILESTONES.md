@@ -99,7 +99,7 @@ Sisa dari Milestone 4:
 - [x] Tombol "Cancel" di layar Loading: kembali ke Home dengan memuat ulang halaman. Proses di server dibiarkan selesai sendiri **(saya)**
 - [x] ESLint `no-html-link-for-pages`: "Use another link" di `components/error-screen.tsx` jadi `Button` yang memuat ulang halaman. Bukan `<Link>`, karena layar error sudah berada di `/` **(saya)**
 - [x] Bedakan "link salah" dari "gangguan di server" **(saya)**, tampilannya **(Claude)**. `catch` di `isValidUrl` membaca `error.code`: `ERR_INVALID_URL` dan `ENOTFOUND` jadi `invalid_url`, selain itu `server_error`. Hanya `success` yang lanjut ke Playwright. Catatan: internet server yang mati total juga bisa memberi `ENOTFOUND`; dibiarkan, karena saat itu pengguna juga tidak bisa membuka aplikasi.
-- [ ] Keamanan: tangkal redirect ke alamat internal dan DNS rebinding saat Playwright membuka halaman. **Wajib selesai sebelum aplikasi online** **(saya)**
+- [x] Keamanan: tangkal redirect ke alamat internal dan DNS rebinding saat Playwright membuka halaman **(saya)**, 2026-12-30. Dua lapis di `lib/playwright.ts`: `page.route` memblokir permintaan ke alamat internal, dan `page.on("response")` membatalkan hasil kalau IP yang tersambung internal. Redirect ke `127.0.0.1` dan `[::1]` sudah dites; DNS rebinding belum dites langsung.
 
 Penanganan error (keputusan saya, 2026-12-26):
 
@@ -112,6 +112,7 @@ Penanganan error (keputusan saya, 2026-12-26):
 ## Setelah versi pertama
 
 - [ ] Rate limit per IP di `app/action.ts`, dicek sebelum Playwright dibuka (saran: 3 kali per menit), dengan Redis lewat `@upstash/ratelimit`. Kalau kena batas, tampilkan pesan "tunggu sebentar" di Home dekat kolom link (status baru, misalnya `rate_limited`). Ditunda dari Milestone 7 (keputusan saya, 2026-12-27), karena butuh banyak waktu. **Tetap wajib selesai sebelum aplikasi online** **(saya)**
+- [ ] Firewall di server: blokir akses ke alamat internal. Lewat redirect, permintaannya masih sempat sampai ke sana walaupun hasilnya tidak dikirim. **Wajib selesai sebelum aplikasi online** **(saya)**
 
 ---
 

@@ -37,17 +37,16 @@ async function DnsResolvable(hostname: string): Promise<string[]> {
 }
 
 
-type IsValidUrlProp = {
+export type IsValidUrlProp = {
   success: boolean
   errorType: Invalide
   errorMessage?: string
 }
 
-async function isValidUrl(url: string): Promise<IsValidUrlProp> {
+export async function isValidUrl(url: string): Promise<IsValidUrlProp> {
 
   const server_Error: IsValidUrlProp = { success: false, errorType: "server_error", errorMessage: "We couldn't check this link right now." };
   const invalide_url: IsValidUrlProp = { success: false, errorType: "invalid_url", errorMessage: 'Invalid link format.' };
-
 
   try {
 
@@ -102,5 +101,10 @@ export async function linkValidation(input: string): Promise<ActionResult> {
   return {
     invalid: "success",
   };
+}
+
+export function isInternalip(dnsIp: string): boolean {
+  const dnsIpEdit = dnsIp.replace("[", "");
+  return internalIps.some((ip) => dnsIpEdit.startsWith(ip));
 }
 

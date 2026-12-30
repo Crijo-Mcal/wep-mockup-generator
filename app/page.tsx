@@ -4,7 +4,7 @@ import {ExampleResults} from "@/components/example-results";
 import {FadeIn} from "@/components/fade-in";
 import {LinkField} from "@/components/link-field";
 import {useActionState, useState} from "react";
-import {controller} from "@/app/action";
+import {captureSite} from "@/app/action";
 import {type ActionResult} from "@/lib/type";
 import {LoadingScreen} from "@/components/loading-screen";
 import {ErrorScreen} from "@/components/error-screen";
@@ -16,7 +16,7 @@ import {useRouter} from "next/navigation";
 
 const initialState: ActionResult = {
   link: "",
-  invalid: "initial",
+  status: "initial",
 };
 
 export default function HomeScreen() {
@@ -25,9 +25,9 @@ export default function HomeScreen() {
   const router = useRouter();
 
   async function captureAndSave(prevState: ActionResult, formData: FormData) {
-    const newResult = await controller(formData);
+    const newResult = await captureSite(formData);
 
-    if (newResult.invalid === "success") {
+    if (newResult.status === "success") {
       setResult(newResult);
       router.push("/results");
     }
@@ -44,12 +44,12 @@ export default function HomeScreen() {
     return <LoadingScreen url={loadingUrl} />;
   }
 
-  if (state.invalid !== "initial" && state.invalid !== "success") {
+  if (state.status !== "initial" && state.status !== "success") {
     return (
       <ErrorScreen
         url={loadingUrl}
         validation={validation}
-        type={state.invalid}
+        type={state.status}
         errorMessage={state.errorMessage}
       />
     );

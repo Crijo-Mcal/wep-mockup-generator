@@ -63,13 +63,13 @@ export async function takeScreenshots(link: string, devices: Devices[]): Promise
 
         return {
             link: link,
-            invalid: "success",
+            status: "success",
             images: images,
         };
     } catch {
         return {
             link: link,
-            invalid: "capture_failed",
+            status: "capture_failed",
             errorMessage: 'Failed to take a screenshot',
         };
     } finally {

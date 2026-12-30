@@ -82,7 +82,7 @@ export async function linkValidation(input: string): Promise<ActionResult> {
   if (!input) {
     return {
       link: input,
-      invalid: "initial",
+      status: "initial",
       errorMessage: 'Please enter a URL.',
     };
   }
@@ -93,13 +93,13 @@ export async function linkValidation(input: string): Promise<ActionResult> {
   if (validation.success == false) {
     return {
       link: input,
-      invalid: validation.errorType,
+      status: validation.errorType,
       errorMessage: validation.errorMessage,
     };
   }
 
   return {
-    invalid: "success",
+    status: "success",
   };
 }
 

@@ -3,7 +3,7 @@ export type Invalide = "initial" | "success" | "invalid_url" | "capture_failed" 
 
 export type ActionResult = {
     link?: string;
-    invalid: Invalide;
+    status: Invalide;
     errorMessage?: string;
     devices?: Devices[];
     images?: {

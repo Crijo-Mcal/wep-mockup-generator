@@ -56,7 +56,7 @@ export function LinkField({
             id="url"
             type="text"
             inputMode="url"
-            defaultValue={state.invalid !== "success" ? state.link : ""}
+            defaultValue={state.status !== "success" ? state.link : ""}
             autoComplete="off"
             disabled={pending}
             spellCheck={false}

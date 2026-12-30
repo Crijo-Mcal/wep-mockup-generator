@@ -17,7 +17,11 @@ Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · 
 - [x] Menilai desain dan meminta perubahan **(saya)**
 - [x] Desain disetujui untuk lanjut ke Milestone 2 **(saya)**
 
-## 2. Fondasi
+## Versi 0.9.0
+
+Milestone 2 sampai 7. Berjalan di PC saya, belum online. Nomor 1.0.0 dipakai saat aplikasi sudah di-deploy (keputusan saya, 2026-12-30).
+
+### 2. Fondasi
 
 - [x] Setup proyek dengan `create-next-app` (TypeScript, Tailwind, App Router), dev server berjalan **(Claude)**. Next.js 16.5.1, Tailwind 4.3.3, `cacheComponents` aktif (bawaan template).
 - [x] Token warna sebagai variabel CSS dan tema Tailwind **(Claude)**
@@ -31,14 +35,14 @@ Legenda: `[x]` selesai · `[ ]` belum · **(Claude)** dikerjakan Claude Code · 
   - b. Apa akibatnya `Header` ada di `layout.tsx` saat menambah `/preview/loading`?
   - c. Tanpa `'use client'`, di mana komponen dijalankan dan apa yang dikirim ke browser?
 
-## 3. Validasi
+### 3. Validasi
 
 - [x] Varian Home dengan pesan link tidak valid, rute `/preview/home-invalid` **(Claude)**. Prop `invalid` di `LinkField` dan `HomeScreen`.
 - [x] Server Action, validasi format dan protokol, tolak alamat internal (SSRF) **(saya)**. `isValidUrl` di `app/action.ts`: `new URL()`, protokol `http:`/`https:`, daftar awalan IP privat dan host persis. Lolos 17/17 kasus uji. Ditambah 2026-12-16: hostname di-resolve dengan `dns.lookup(..., { all: true })` dan semua IP dicek terhadap daftar privat IPv4 dan IPv6. Sisa risiko untuk Milestone 4: DNS rebinding dan redirect saat Playwright membuka halaman.
 - [x] Input dipertahankan setelah submit (`defaultValue={state.link}`), tombol dan input `disabled` saat `pending` **(saya)**
 - [x] Sambungan form ke Server Action **(saya)**. `useActionState` di `LinkField`, action `linkValidation` di `app/action.ts`.
 
-## 4. Screenshot
+### 4. Screenshot
 
 - [x] Layout layar Loading, rute `/preview/loading` **(Claude)**. `LoadingScreen` (prop `url`, `currentStep`), `ProgressBar`, `LoadingSteps`, `SkeletonCard`. Urutan judul lalu link mengikuti artboard, bukan teks README (link lalu judul).
 - [x] Layout layar Error, rute `/preview/error` **(Claude)**. `ErrorScreen` (prop `url`) dan `UrlChip`. Dicek di desktop dan lebar 375.
@@ -55,7 +59,7 @@ Catatan untuk nanti:
 
 Keputusan 2026-12-19: tahap loading disimulasikan di browser. Satu request ke Server Action; selama menunggu, timer menaikkan `currentStep`. Tahap terakhir ditahan sampai jawaban server datang. Bisa diganti ke streaming (SSE) nanti tanpa mengubah `LoadingScreen`.
 
-## 5. Mockup pertama
+### 5. Mockup pertama
 
 - [x] Satu bingkai perangkat, stage, kartu hasil **(Claude)**. `BrowserFrame` (slot `children`), `Stage` (prop `transparent`), `ResultCard`. Layar tiruan: class `screen-placeholder` di `globals.css`.
 - [x] Kerangka layar Results **(Claude)**. Halaman sendiri di `app/results/page.tsx` (`/results`), bukan komponen layar seperti Loading dan Error. Baru berisi Template 3; Template 1, 2, 4, toggle, dan toolbar mobile menyusul di Milestone 6.
@@ -70,7 +74,7 @@ Catatan untuk Milestone 6:
 - Bentuk PNG mengikuti `Stage` di layar: 16:10 di desktop, 4:3 di layar kecil. Putuskan apakah hasil unduhan harus selalu sama.
 - Sudut PNG membulat dan transparan, karena `Stage` memakai `rounded`.
 
-## 6. Empat template dan opsi transparan
+### 6. Empat template dan opsi transparan
 
 - [x] Bingkai perangkat lainnya **(Claude)**
   - [x] HP: `MobileFrame`, layar tiruan `screen-placeholder-mobile`, kartu "Phone only" di `/results`
@@ -83,7 +87,7 @@ Catatan untuk Milestone 6:
 - [x] Logika transparan **(saya)**: `useState` di `/results`, dan `toPng` tanpa latar saat "transparent"
 - [x] Unduhan tiap gambar **(saya)**. Nama file dari prop `title`: `Template 1.png` sampai `Template 4.png`.
 
-## 7. Pemolesan
+### 7. Pemolesan
 
 - [x] Periksa tampilan di lebar 390, 640, dan 1280. Dicek saya sendiri, 2026-12-28 **(saya)**
 - [x] Periksa aksesibilitas (README desain bagian 10) **(Claude)**. Home, Loading, Error, Results, dan 404 diperiksa dengan axe di lebar 390 dan 1280 (2026-12-28): tidak ada pelanggaran
@@ -111,13 +115,22 @@ Penanganan error (keputusan saya, 2026-12-26):
 - [x] `app/not-found.tsx`: halaman 404 dengan gaya aplikasi. Teksnya dibuat Claude karena tidak ada di desain **(Claude)**
 - [x] `app/error.tsx`: jaring pengaman untuk crash tak terduga (seperti halaman 500). Tampilan **(Claude)**; `"use client"` dan `retry` **(saya)**
 
-## Setelah versi pertama
+### Rilis
 
-- [ ] Rate limit per IP di `app/action.ts`, dicek sebelum Playwright dibuka (saran: 3 kali per menit), dengan Redis lewat `@upstash/ratelimit`. Kalau kena batas, tampilkan pesan "tunggu sebentar" di Home dekat kolom link (status baru, misalnya `rate_limited`). Ditunda dari Milestone 7 (keputusan saya, 2026-12-27), karena butuh banyak waktu. Dikerjakan sekarang untuk versi pertama (keputusan saya, 2026-12-30). **Tetap wajib selesai sebelum aplikasi online** **(saya)**
+- [x] Pindahkan `playwright` dari `devDependencies` ke `dependencies`, karena dipakai saat aplikasi berjalan **(saya)**, 2026-12-30
+- [x] Rapikan nama: `invalid` jadi `status`, `controller` jadi `captureSite` **(saya)**, 2026-12-30
+- [ ] Tandai rilisnya dengan `npm version 0.9.0` setelah semua perubahan di-commit **(saya)**
+
+## Versi 1.0.0
+
+Versi pertama yang online. Dikerjakan setelah versi 0.9.0.
+
+- [ ] Pilih hosting **(saya)**. Playwright harus membuka browser di server, dan satu permintaan butuh sekitar 25 detik. Dua pilihan:
+  - Serverless (contoh: Vercel): bisa, tapi butuh versi browser khusus dan perubahan kode.
+  - Server atau container (contoh: Railway, Render, VPS) dengan Docker: lebih cocok, kode hampir tidak berubah. Harga dan batas memori belum dicek.
+- [ ] Rate limit per IP di `app/action.ts`, dicek sebelum Playwright dibuka (saran: 3 kali per menit), dengan Redis lewat `@upstash/ratelimit`. Kalau kena batas, tampilkan pesan "tunggu sebentar" di Home dekat kolom link (status baru, misalnya `rate_limited`). Ditunda dari Milestone 7 (keputusan saya, 2026-12-27), karena butuh banyak waktu. **Tetap wajib selesai sebelum aplikasi online** **(saya)**
 - [ ] Firewall di server: blokir akses ke alamat internal. Lewat redirect, permintaannya masih sempat sampai ke sana walaupun hasilnya tidak dikirim. **Wajib selesai sebelum aplikasi online** **(saya)**
-- [ ] Pindahkan `playwright` dari `devDependencies` ke `dependencies`, karena dipakai saat aplikasi berjalan. **Wajib sebelum online** **(saya)**
-- [ ] Rapikan nama: `invalid` jadi `status`, `controller` jadi nama yang lebih jelas. Ditunda (keputusan saya, 2026-12-30), karena mengejar tenggat versi pertama **(saya)**
-- [ ] Tes otomatis untuk `lib/linkValidation.ts` **(saya)**
+- [ ] Tes otomatis untuk `lib/linkValidation.ts` **(saya)**. Mulai dari satu tes kecil untuk `isInternalip` (masuk IP, keluar `true` atau `false`), dijalankan dengan `npm run test`. Alat tesnya belum dipilih (Vitest atau Jest).
 
 ---
 

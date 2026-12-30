@@ -18,7 +18,7 @@ export type ActionResult = {
 };
 
 
-export async function controller(prevState: ActionResult, formData: FormData): Promise<ActionResult> {
+export async function controller(formData: FormData): Promise<ActionResult> {
   const input = formData.get("url")?.toString() ?? "";
   const inputTrimmed = input.trim();
 

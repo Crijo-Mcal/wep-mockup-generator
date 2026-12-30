@@ -25,7 +25,7 @@ export default function HomeScreen() {
   const router = useRouter();
 
   async function captureAndSave(prevState: ActionResult, formData: FormData) {
-    const newResult = await controller(prevState, formData);
+    const newResult = await controller(formData);
 
     if (newResult.invalid === "success") {
       setResult(newResult);

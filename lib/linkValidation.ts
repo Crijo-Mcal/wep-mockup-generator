@@ -75,6 +75,10 @@ export async function isValidUrl(url: string): Promise<IsValidUrlProp> {
   }
 }
 
+export function isInternalip(dnsIp: string): boolean {
+  const dnsIpEdit = dnsIp.replace("[", "");
+  return internalIps.some((ip) => dnsIpEdit.startsWith(ip));
+}
 
 
 export async function linkValidation(input: string): Promise<ActionResult> {
@@ -103,8 +107,4 @@ export async function linkValidation(input: string): Promise<ActionResult> {
   };
 }
 
-export function isInternalip(dnsIp: string): boolean {
-  const dnsIpEdit = dnsIp.replace("[", "");
-  return internalIps.some((ip) => dnsIpEdit.startsWith(ip));
-}
 

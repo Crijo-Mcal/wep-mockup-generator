@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { isInternalip, linkValidation } from "./lib/linkValidation";
+import { isInternalip, linkValidation } from "../lib/linkValidation";
 
 
 

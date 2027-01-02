@@ -22,7 +22,7 @@ Catatan lengkapnya ada di [riwayat versi 0.9.0](docs/riwayat-0.9.0.md).
 
 Hosting: **Vercel** paket Hobby (gratis), tanpa container. Antrean `p-queue` tidak jadi dipakai, karena di Vercel permintaan bisa berjalan di server yang berbeda dan tidak berbagi antrean.
 
-- [x] **Tes otomatis.** Vitest mengetes `isInternalip` dan `linkValidation` di `.test.ts`. Jalankan dengan `npm run test`. Tes domain butuh internet.
+- [x] **Tes otomatis.** Vitest mengetes `isInternalip` dan `linkValidation` di `tests/linkValidation.test.ts`. Jalankan dengan `npm run test`. Tes domain butuh internet.
 - [ ] **Rate limit.** Batasi permintaan per pengunjung, misalnya 3 kali per menit, dengan Redis (`@upstash/ratelimit`). Wajib sebelum online.
 - [ ] **Browser untuk Vercel.** Pakai `playwright-core` dengan `@sparticuz/chromium`. Versi ini hanya berjalan di Linux, jadi di komputer sendiri tetap memakai Chromium biasa.
 - [ ] **Ukuran hasil.** Jawaban server di Vercel maksimal 4,5 MB, padahal tiga screenshot dikirim sekaligus sebagai base64. Ukur dulu, lalu kecilkan kalau perlu.

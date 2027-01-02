@@ -20,12 +20,13 @@ Catatan lengkapnya ada di [riwayat versi 0.9.0](docs/riwayat-0.9.0.md).
 
 ## Versi 1.0.0: online
 
-- [ ] **Pilih hosting.** Aplikasi harus membuka browser di server, sekitar 25 detik per permintaan.
-  - Container dengan Docker (Railway, Render, VPS): lebih cocok, kode hampir tidak berubah.
-  - Serverless (Vercel): bisa, tapi butuh versi browser khusus dan perubahan kode.
+Hosting: **Vercel** paket Hobby (gratis), tanpa container. Antrean `p-queue` tidak jadi dipakai, karena di Vercel permintaan bisa berjalan di server yang berbeda dan tidak berbagi antrean.
+
+- [ ] **Tes otomatis.** Wajib sebelum online. Mulai dari satu tes kecil untuk `isInternalip`, dijalankan dengan `npm run test`. Vitest atau Jest belum dipilih.
 - [ ] **Rate limit.** Batasi permintaan per pengunjung, misalnya 3 kali per menit, dengan Redis (`@upstash/ratelimit`). Wajib sebelum online.
-- [ ] **Firewall.** Server tidak boleh bisa membuka alamat internal. Wajib sebelum online.
-- [ ] **Tes otomatis.** Mulai dari satu tes kecil untuk `isInternalip`, dijalankan dengan `npm run test`. Vitest atau Jest belum dipilih.
+- [ ] **Browser untuk Vercel.** Pakai `playwright-core` dengan `@sparticuz/chromium`. Versi ini hanya berjalan di Linux, jadi di komputer sendiri tetap memakai Chromium biasa.
+- [ ] **Ukuran hasil.** Jawaban server di Vercel maksimal 4,5 MB, padahal tiga screenshot dikirim sekaligus sebagai base64. Ukur dulu, lalu kecilkan kalau perlu.
+- [ ] **Deploy ke Vercel.** Cek dulu aturan pemakaian Vercel: "scrapers" termasuk yang dilarang.
 
 ## Catatan perubahan desain
 
